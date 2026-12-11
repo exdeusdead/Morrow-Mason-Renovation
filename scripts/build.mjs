@@ -31,6 +31,9 @@ function shell(template, lang, activeView, main, metadata) {
           const view = ["work", "materials", "scope"][navIndex++];
           return open.replace(/>$/, activeView === view ? ' aria-current="page">' : '>') + esc(c.nav[view]);
         }))
+    .replace(/(<a class="brand"[^>]*href="[^"]*lang=)(?:en|es)/, (_, open) => open + lang)
+    .replace(/(<nav id="primary-nav"[\s\S]*?<\/nav>)/, (nav) =>
+      nav.replace(/(href="[^"]*lang=)(?:en|es)/g, (_, open) => open + lang))
     .replace(/(<span class="sr-only">)Language/, (_, open) => open + esc(c.a11y.language))
     .replace('id="language-select" aria-label="Language"', 'id="language-select" aria-label="' + esc(c.a11y.language) + '"')
     .replace(/<option value="en"[^>]*>EN<\/option>/, '<option value="en"' + (lang === "en" ? " selected" : "") + '>EN</option>')
@@ -38,6 +41,7 @@ function shell(template, lang, activeView, main, metadata) {
     .replace(/<a class="static-language"[^>]*>[^<]*<\/a>/g, "")
     .replace(/<\/select><\/label>/, '</select></label><a class="static-language" href="?lang=' + other[0] +
       '" lang="' + other[0] + '" hreflang="' + other[0] + '">' + other[1] + "</a>")
+    .replace(/(<a class="button button-small button-dark"[^>]*href="[^"]*lang=)(?:en|es)/, (_, open) => open + lang)
     .replace(/(<a class="button button-small button-dark"[^>]*>)[^<]*/, (_, open) => open + esc(c.nav.build))
     .replace("<span>Renovation studio</span>", "<span>" + (isSpanish ? "Estudio de renovación" : "Renovation studio") + "</span>")
     .replace("<p>Independent product preview. Real project delivery, vendors, contracts and policy activation require owner approval.</p>", "<p>" + esc(c.footer) + "</p>")

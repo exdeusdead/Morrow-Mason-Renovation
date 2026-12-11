@@ -45,6 +45,12 @@ for (const file of ["policies.html", "privacy.html", "terms.html", "cookies.html
   if ((body.match(/<nav aria-label="(?:Legal links|Enlaces legales)">/g) || []).length !== 1) throw new Error(`Legal footer missing in ${file}`);
   const footer = body.match(/<nav aria-label="(?:Legal links|Enlaces legales)">([\s\S]*?)<\/nav>/)?.[1] || "";
   if ((footer.match(/<a /g) || []).length !== 6) throw new Error(`Legal footer links duplicated or missing in ${file}`);
+  const header = body.match(/<header[\s\S]*?<\/header>/)?.[0] || "";
+  const expectedLang = file.endsWith("-es.html") ? "es" : "en";
+  if (!header.includes(`lang=${expectedLang}`)) throw new Error(`Header language context missing in ${file}`);
+  if (file.endsWith("-es.html") && /href="index\.html[^\"]*lang=en"/.test(header)) {
+    throw new Error(`Spanish header leaks English internal route in ${file}`);
+  }
 }
 for (const file of ["policies-es.html", "privacy-es.html", "terms-es.html", "cookies-es.html", "scope-es.html", "accessibility-es.html"]) {
   const body = readFileSync(new URL(file, root), "utf8");
