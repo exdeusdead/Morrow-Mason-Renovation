@@ -9,6 +9,21 @@ const html = readFileSync(new URL("index.html", root), "utf8");
 const js = readFileSync(new URL("site.js", root), "utf8");
 const build = readFileSync(new URL("build.mjs", import.meta.url), "utf8");
 const css = readFileSync(new URL("styles.css", root), "utf8");
+function luminance(hex) {
+  const channels = [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
+  const linear = channels.map(channel => channel <= .03928 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+  return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+}
+function contrast(first, second) {
+  const brighter = Math.max(luminance(first), luminance(second));
+  const darker = Math.min(luminance(first), luminance(second));
+  return (brighter + .05) / (darker + .05);
+}
+const line = css.match(/--line:\s*#([0-9a-f]{6})/i)?.[1];
+if (!line) throw new Error("The border token must remain an explicit color");
+for (const surface of ["f5efe7", "fffaf4", "e9ddd0"]) {
+  if (contrast(line, surface) < 3) throw new Error(`Border contrast is below 3:1 on ${surface}`);
+}
 if (/\bun entrega\b|este vista previa|product vista previa|this vista previa/i.test(js)) {
   throw new Error("Mixed-language phrase or incorrect Spanish agreement");
 }
