@@ -65,7 +65,7 @@ h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
 .text-link { padding: .6rem 0; color: var(--ink); font-size: .9rem; font-weight: 800; text-underline-offset: .35em; text-decoration-thickness: 1px; }
 .demo-note { color: var(--ink-soft); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
 .hero-art { position: relative; }
-.hero-art img { width: 100%; min-height: 480px; object-fit: cover; border-radius: 150px 150px 24px 24px; box-shadow: var(--shadow); }
+.hero-art img { width: 100%; aspect-ratio: 900 / 620; min-height: 480px; object-fit: cover; border-radius: 150px 150px 24px 24px; box-shadow: var(--shadow); }
 .hero-stamp { position: absolute; right: -18px; bottom: 24px; display: grid; place-items: center; width: 112px; height: 112px; padding: 1rem; border-radius: 50%; background: var(--gold); color: var(--ink); transform: rotate(8deg); text-align: center; box-shadow: 0 14px 30px rgba(39,35,41,.18); }
 .hero-stamp span { font-family: Georgia, serif; font-size: 1.4rem; }
 .hero-stamp small { font-size: .6rem; line-height: 1.2; text-transform: uppercase; }
