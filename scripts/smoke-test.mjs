@@ -43,7 +43,7 @@ for (const phrase of ["openMenu", "Escape", "localDateString", "updateUrl", "cur
 if (!js.includes("meta[name=\"description\"]") || !js.includes("description.content = entry[1]")) {
   throw new Error("Legal language changes must update the page description metadata");
 }
-for (const phrase of ["scopeInvalidControls", "invalidateScopeSubmission", "aria-invalid", "Update this brief", "Actualizar este resumen"]) {
+for (const phrase of ["scopeInvalidControls", "invalidateScopeSubmission", "aria-invalid", "aria-labelledby=\"scope-title\"", "aria-describedby=\"scope-note\"", "Update this brief", "Actualizar este resumen"]) {
   if (!js.includes(phrase)) throw new Error(`Missing scope accessibility/state guard: ${phrase}`);
 }
 if (js.includes("s.reset")) throw new Error("Scope actions must not reuse a single reset label");
