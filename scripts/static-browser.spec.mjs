@@ -101,6 +101,18 @@ test("home explains quote-first paths and preserves distinct destinations", asyn
   }
 });
 
+test("home keeps the primary decision visible in a short desktop viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1272, height: 674 });
+  for (const lang of ["en", "es"]) {
+    await page.goto(base + "index.html?lang=" + lang + "&qa=viewport&cache=test");
+    const actions = page.locator(".hero-actions");
+    await expect(actions).toBeVisible();
+    const box = await actions.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box.y + box.height).toBeLessThanOrEqual(674);
+  }
+});
+
 test("scope fallback explains the local handoff and construction boundary", async ({ page }) => {
   for (const [lang, heading, boundary] of [
     ["en", "A better-prepared conversation", "Not a quote"],
