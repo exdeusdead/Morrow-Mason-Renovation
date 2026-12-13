@@ -31,7 +31,7 @@ COPY.en.hero = {
   title: "A calmer website for planning a renovation.",
   lede: "Morrow & Mason is a bilingual website concept for independent renovation studios. It shows how a visitor can review work, compare materials and prepare a local project brief; it is not a renovation quote or construction service.",
   primary: "Review website scope",
-  secondary: "See the website examples",
+  secondary: "Review selected work",
   note: "Website product preview · No renovation booking, quote or payment"
 };
 COPY.en.home = {
@@ -50,7 +50,7 @@ COPY.es.hero = {
   title: "Un website más sereno para planear una renovación.",
   lede: "Morrow & Mason es un concepto web bilingüe para estudios independientes de renovación. Muestra cómo un visitante puede revisar proyectos, comparar materiales y preparar un resumen local; no es una cotización de obra ni un servicio de construcción.",
   primary: "Revisar alcance web",
-  secondary: "Ver ejemplos del website",
+  secondary: "Revisar proyectos seleccionados",
   note: "Vista previa de producto web · Sin reserva, cotización ni pago de renovación"
 };
 COPY.es.home = {

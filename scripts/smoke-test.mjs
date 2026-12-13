@@ -32,6 +32,10 @@ if (/\bun entrega\b|este vista previa|product vista previa|this vista previa/i.t
 for (const phrase of ["Morrow &amp; Mason", "Material Lab", "Scope Builder", "Request a quote", "Precio por cotizar", "aria-pressed", "aria-live"]) {
   if (!html.includes(phrase) && !js.includes(phrase)) throw new Error(`Missing required product signal: ${phrase}`);
 }
+for (const phrase of ["Review selected work", "Revisar proyectos seleccionados"]) {
+  if (!js.includes(phrase)) throw new Error(`Missing bilingual work destination label: ${phrase}`);
+}
+if (html.includes("See the work")) throw new Error("Static fallback uses an outdated work destination label");
 for (const phrase of ['courtyard.svg" alt="Courtyard renovation study" width="900" height="620"', 'kitchen.svg" alt="Oak kitchen study" width="720" height="520"', 'limestone.svg" alt="Ivory limestone sample" width="360" height="240"', 'aspect-ratio: 900 / 620']) {
   if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error(`Missing image geometry guard: ${phrase}`);
 }
