@@ -19,6 +19,8 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); line-height: 1.5; }
+/* Let the document shrink to the layout viewport when a narrow device reserves scrollbar space. */
+body { min-width: 0; }
 body, button, input, select, textarea { font: inherit; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
