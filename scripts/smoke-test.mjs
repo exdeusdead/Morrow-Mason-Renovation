@@ -9,6 +9,10 @@ const html = readFileSync(new URL("index.html", root), "utf8");
 const js = readFileSync(new URL("site.js", root), "utf8");
 const build = readFileSync(new URL("build.mjs", import.meta.url), "utf8");
 const css = readFileSync(new URL("styles.css", root), "utf8");
+const homeLegalFooter = html.match(/<nav aria-label="Legal links">([\s\S]*?)<\/nav>/)?.[1] || "";
+if ((homeLegalFooter.match(/<a /g) || []).length !== 6 || !homeLegalFooter.includes('href="accessibility.html?lang=en"')) {
+  throw new Error("Home static fallback must expose the complete legal footer");
+}
 if (!/body\s*\{\s*min-width:\s*0\s*;\s*\}/.test(css)) throw new Error("Mobile body must shrink to the layout viewport");
 function luminance(hex) {
   const channels = [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
