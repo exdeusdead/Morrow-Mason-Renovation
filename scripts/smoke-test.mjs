@@ -43,7 +43,7 @@ if (html.includes("See the work")) throw new Error("Static fallback uses an outd
 for (const phrase of ['courtyard.svg" alt="Courtyard renovation study" width="900" height="620"', 'kitchen.svg" alt="Oak kitchen study" width="720" height="520"', 'limestone.svg" alt="Ivory limestone sample" width="360" height="240"', 'aspect-ratio: 900 / 620']) {
   if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error(`Missing image geometry guard: ${phrase}`);
 }
-for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "website + app", "usuarios, tarea", "users, main task", "Not a quote", "No es una cotización"]) {
+for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "app conectada", "connected app", "requisitos e integraciones", "requirements and integrations", "Not a quote", "No es una cotización"]) {
   if (!html.includes(phrase) && !js.includes(phrase) && !build.includes(phrase)) throw new Error(`Missing comparable package signal: ${phrase}`);
 }
 for (const phrase of ["openMenu", "Escape", "localDateString", "updateUrl", "currentFilter", "data-lang"]) {

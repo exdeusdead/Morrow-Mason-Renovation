@@ -80,7 +80,7 @@ const PRODUCT_PRICE_LABELS = { en: "Request a quote", es: "Precio por cotizar" }
 const PACKAGE_COPY = {
   en: {
     heading: "Three comparable ways to start",
-    intro: "Each path creates clarity for a renovation conversation. These are not construction prices and exclude materials, permits, labor, purchasing and delivery.",
+    intro: "Each path starts with a scoped website that helps a renovation studio explain decisions and prepare better conversations. A connected app or operational workflow is separate scope; if it is needed, we define its users, main task, requirements and integrations during discovery. These are not construction prices and exclude materials, permits, labor, purchasing and delivery.",
     price: "Quote after review · no public price",
     cards: [
       ["Material direction", "Decision board + sample questions", "Local board with a short design rationale", "Owner / design review", "Warm oak, ivory limestone and quiet sage tile", "Compare material direction", "?view=materials&lang=en"],
@@ -90,7 +90,7 @@ const PACKAGE_COPY = {
   },
   es: {
     heading: "Tres rutas comparables para empezar",
-    intro: "Cada ruta produce claridad para una conversación de renovación. No son precios de obra ni incluyen materiales, permisos, mano de obra, compras o entrega.",
+    intro: "Cada ruta empieza con un website acotado que ayuda al estudio de renovación a explicar decisiones y preparar mejores conversaciones. Una app conectada o un flujo operativo es un alcance separado; si se necesita, definimos sus usuarios, tarea principal, requisitos e integraciones durante el descubrimiento. No son precios de obra ni incluyen materiales, permisos, mano de obra, compras o entrega.",
     price: "Cotización después de revisar · sin precio público",
     cards: [
       ["Dirección de materiales", "Tablero de decisiones + preguntas para muestras", "Tablero local con una breve razón de diseño", "Revisión del propietario / diseño", "Roble cálido, caliza marfil y azulejo verde salvia", "Comparar dirección de materiales", "?view=materials&lang=es"],

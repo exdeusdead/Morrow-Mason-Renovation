@@ -73,7 +73,7 @@ function scopePreview(lang) {
 function packageSection(lang) {
   const data = lang === "es" ? {
     heading: "Tres rutas comparables para empezar",
-    intro: "Cada ruta es una implementación de website + app acotada para que un estudio de renovación explique decisiones y prepare conversaciones. Si solo necesitas el website, se puede cotizar así; si necesitas una app, definimos sus usuarios, tarea y requisitos durante el discovery. La cotización sigue pendiente de aprobación; no son precios de obra ni incluyen materiales, permisos, mano de obra, compras o entrega.",
+    intro: "Cada ruta empieza con un website acotado que ayuda al estudio de renovación a explicar decisiones y preparar mejores conversaciones. Una app conectada o un flujo operativo es un alcance separado; si se necesita, definimos sus usuarios, tarea principal, requisitos e integraciones durante el descubrimiento. La cotización sigue pendiente de aprobación; no son precios de obra ni incluyen materiales, permisos, mano de obra, compras o entrega.",
     price: "Cotización después de revisar · sin precio público",
     cards: [
       ["Dirección de materiales", "Alcance: tablero de decisiones para tres familias de acabados ficticias", "Formato: tablero de decisiones + preguntas para muestras", "Entrega: tablero local con una breve razón de diseño", "Destino: revisión del propietario / diseño", "Ejemplo: roble cálido, caliza marfil y azulejo verde salvia", "Herramientas: HTML/CSS/JS, assets visuales locales, estado en URL y borrador de sesión", "Aceptación: las tres familias siguen legibles, las muestras llegan al resumen y no se crea proveedor ni cotización", "No incluye: diseño final, compras, muestras físicas, proveedor, obra ni mantenimiento", "Comparar dirección de materiales", "?view=materials&lang=es"],
@@ -82,7 +82,7 @@ function packageSection(lang) {
     ]
   } : {
     heading: "Three comparable ways to start",
-    intro: "Each path is a scoped website + app implementation route for a renovation studio to explain decisions and prepare better conversations. If you only need the website, we can scope that; if you need an app, we define its users, main task and requirements during discovery. Pricing remains owner-approved quote-only; these are not construction prices and exclude materials, permits, labor, purchasing and delivery.",
+    intro: "Each path starts with a scoped website that helps a renovation studio explain decisions and prepare better conversations. A connected app or operational workflow is separate scope; if it is needed, we define its users, main task, requirements and integrations during discovery. Pricing remains owner-approved quote-only; these are not construction prices and exclude materials, permits, labor, purchasing and delivery.",
     price: "Quote after review · no public price",
     cards: [
       ["Material direction", "Scope: decision board for three fictional finish families", "Format: decision board + sample questions", "Deliverable: local board with a short design rationale", "Destination: owner / design review", "Example: warm oak, ivory limestone and quiet sage tile", "Tools: HTML/CSS/JS, local visual assets, URL state and session draft", "Acceptance: all three finish families stay readable, samples reach the brief and no vendor or quote is created", "Not included: final design, purchasing, physical samples, vendor work, construction or maintenance", "Compare material direction", "?view=materials&lang=en"],
