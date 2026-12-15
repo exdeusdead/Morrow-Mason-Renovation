@@ -37,11 +37,13 @@ button, a, select, input, textarea { -webkit-tap-highlight-color: transparent; }
 }
 .site-header { position: sticky; z-index: 10; top: 0; display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; min-height: 78px; padding: 13px clamp(1rem, 4vw, 4rem); background: rgba(245,239,231,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
 .brand { display: inline-flex; gap: .7rem; align-items: center; color: var(--ink); text-decoration: none; letter-spacing: .11em; }
+.brand { min-height: 44px; }
 .brand img { width: 44px; height: 44px; }
 .brand strong, .footer-brand strong { display: block; font-size: .875rem; letter-spacing: .16em; }
 .brand small { display: block; margin-top: .12rem; font-size: .875rem; letter-spacing: .22em; color: var(--ink-soft); }
 .site-nav { display: flex; gap: 1.5rem; align-items: center; justify-content: center; }
 .site-nav a, .footer-shell nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.site-nav a, .footer-shell nav a { min-width: 44px; justify-content: center; }
 .site-nav a:hover, .site-nav a[aria-current="page"], .footer-shell nav a:hover { color: var(--coral); }
 .header-actions { display: flex; align-items: center; gap: .85rem; }
 .language-control select { min-height: 44px; padding: .36rem 1.85rem .36rem .65rem; color: var(--ink); background: var(--cream); border: 1px solid var(--line); border-radius: 999px; font-weight: 700; font-size: .875rem; }
