@@ -145,8 +145,8 @@ test.describe("Morrow scope builder", () => {
         await page.goto(`${indexUrl}?view=${view}&lang=${lang}`);
         const control = page.locator(selector).first();
         await expect(control).toHaveCSS("font-size", "14px");
-        if (selector === ".button-small") await expect(control).toHaveCSS("min-height", "40px");
-        else expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(40);
+        if (selector === ".button-small") await expect(control).toHaveCSS("min-height", "44px");
+        else expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       }
     }
