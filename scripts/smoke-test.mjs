@@ -78,6 +78,11 @@ for (const file of ["policies.html", "privacy.html", "terms.html", "cookies.html
   if (file.endsWith("-es.html") && /href="index\.html[^\"]*lang=en"/.test(header)) {
     throw new Error(`Spanish header leaks English internal route in ${file}`);
   }
+  const current = body.match(/<nav aria-label="(?:Legal links|Enlaces legales)">([\s\S]*?)<\/nav>/)?.[1].match(/href="([^"]+)"[^>]*aria-current="page"/g) || [];
+  const expectedPage = file.replace(/-es\.html$/, ".html");
+  if (current.length !== 1 || !current[0].includes(`href="${expectedPage}?lang=`)) {
+    throw new Error(`Legal footer must identify the current page in ${file}`);
+  }
 }
 for (const file of ["policies-es.html", "privacy-es.html", "terms-es.html", "cookies-es.html", "scope-es.html", "accessibility-es.html"]) {
   const body = readFileSync(new URL(file, root), "utf8");

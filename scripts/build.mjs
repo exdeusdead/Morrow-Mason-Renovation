@@ -14,6 +14,7 @@ function shell(template, lang, activeView, main, metadata) {
   const isSpanish = lang === "es";
   const other = isSpanish ? ["en", "English"] : ["es", "Español"];
   const legalPages = ["policies", "privacy", "terms", "cookies", "scope", "accessibility"];
+  const activeLegalPage = template !== templates.home && legalPages.includes(activeView) ? activeView : null;
   let navIndex = 0;
   return template
     .replace('<html lang="en">', '<html lang="' + lang + '">')
@@ -47,7 +48,7 @@ function shell(template, lang, activeView, main, metadata) {
     .replace("<p>Independent product preview. Real project delivery, vendors, contracts and policy activation require owner approval.</p>", "<p>" + esc(c.footer) + "</p>")
     .replace(/<nav aria-label="Legal links">[\s\S]*?<\/nav>/, () =>
       '<nav aria-label="' + (isSpanish ? "Enlaces legales" : "Legal links") + '">' +
-      legalPages.map((page, index) => '<a href="' + page + '.html?lang=' + lang + '">' +
+      legalPages.map((page, index) => '<a href="' + page + '.html?lang=' + lang + '"' + (activeLegalPage === page ? ' aria-current="page"' : '') + '>' +
         esc(legalLinkLabels[lang][index]) + '</a>').join("") + '</nav>');
 }
 
@@ -113,7 +114,7 @@ for (const lang of ["en", "es"]) {
   }
   for (const [page, localized] of Object.entries(POLICY_PAGES)) {
     const [name, description] = localized[lang];
-    documentsForLanguage.legal[page + ".html"] = shell(templates[page], lang, null, source.renderPolicyContent(page, lang),
+    documentsForLanguage.legal[page + ".html"] = shell(templates[page], lang, page, source.renderPolicyContent(page, lang),
       { title: name + " | Morrow & Mason", description });
   }
   documents[lang] = documentsForLanguage;
