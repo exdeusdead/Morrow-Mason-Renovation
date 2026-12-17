@@ -12,6 +12,10 @@ const css = readFileSync(new URL("styles.css", root), "utf8");
 for (const file of readdirSync(new URL(".", root)).filter((name) => name.endsWith(".html"))) {
   const page = readFileSync(new URL(file, root), "utf8");
   if (/aria-current="page"[^>]*aria-current="page"/.test(page)) throw new Error(`Duplicated aria-current in ${file}`);
+  const primaryNav = page.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+  if (/<a\b[^>]*>\s*aria-current="page">/.test(primaryNav) || /<a\b[^>]*>>(?:Work|Material lab|Scope builder|Proyectos|Laboratorio de materiales|Constructor de alcance)\b/.test(primaryNav)) {
+    throw new Error(`Primary navigation contains malformed generated link markup in ${file}`);
+  }
 }
 const homeLegalFooter = html.match(/<nav aria-label="Legal links">([\s\S]*?)<\/nav>/)?.[1] || "";
 if ((homeLegalFooter.match(/<a /g) || []).length !== 6 || !homeLegalFooter.includes('href="accessibility.html?lang=en"')) {

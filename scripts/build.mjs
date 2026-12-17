@@ -28,7 +28,7 @@ function shell(template, lang, activeView, main, metadata) {
     .replace(/(<button class="menu-toggle"[^>]*>)[^<]*/, (_, open) => open + esc(c.a11y.menu))
     .replace(/<nav id="primary-nav"[^>]*>[\s\S]*?<\/nav>/, (nav) =>
       nav.replace(/aria-label="[^"]*"/, 'aria-label="' + esc(c.a11y.primary) + '"')
-        .replace(/(<a\b[^>]*>)[^<]+/g, (_, open) => {
+        .replace(/(<a\b[^>]*)(>)[^<]+/g, (_, open) => {
           const view = ["work", "materials", "scope"][navIndex++];
           const cleanOpen = open.replace(/\saria-current="page"/g, "");
           return cleanOpen + (activeView === view ? ' aria-current="page">' : '>') + esc(c.nav[view]);
