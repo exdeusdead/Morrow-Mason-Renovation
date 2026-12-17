@@ -220,8 +220,8 @@ h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
   .hero { padding-top: 3.3rem; }
   h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
   .hero-art img { min-height: 350px; border-radius: 110px 110px 18px 18px; }
-  .hero-stamp { right: 8px; bottom: 14px; width: 88px; height: 88px; }
-  .hero-stamp small { font-size: .5rem; }
+  .hero-stamp { right: 8px; bottom: 14px; width: 88px; height: 88px; padding: .75rem; }
+  .hero-stamp small { max-width: 68px; font-size: .58rem; line-height: 1.15; }
   .home-grid { grid-template-columns: 1fr; padding-bottom: 4.5rem; }
   .feature-card { min-height: 320px; }
   .feature-card-split { grid-column: auto; display: flex; padding: 0; }

@@ -67,6 +67,12 @@ if (js.includes("s.reset")) throw new Error("Scope actions must not reuse a sing
 if (!css.includes(".eyebrow, .card-kicker, .section-index, .micro-label { color: var(--coral); font-size: .875rem")) throw new Error("Operational eyebrow scale is below 14px");
 if (!css.includes(".package-facts dt { color: var(--coral); font-size: .875rem; line-height: 1.3")) throw new Error("Package fact scale is below 14px");
 if (!css.includes(".control-block legend, .field-label { display: block; margin-bottom: .65rem; font-size: .875rem")) throw new Error("Scope label scale is below 14px");
+if (!css.includes(".hero-stamp { right: 8px; bottom: 14px; width: 88px; height: 88px; padding: .75rem; }") || !css.includes(".hero-stamp small { max-width: 68px; font-size: .58rem; line-height: 1.15; }")) {
+  throw new Error("Mobile hero stamp must keep its descriptor readable inside the circle");
+}
+for (const phrase of ["Space / light &amp; material", "Espacio / luz y material"]) {
+  if (!html.includes(phrase) && !js.includes(phrase.replace("&amp;", "&"))) throw new Error(`Hero stamp copy missing: ${phrase}`);
+}
 if (css.includes("→") || css.includes("↗")) throw new Error("Decorative arrows are not allowed in styles");
 if (/href=["']\/(?!\/)/.test(html) || /src=["']\/(?!\/)/.test(html)) throw new Error("Root-relative asset/link escaped the portal prefix");
 for (const file of ["policies.html", "privacy.html", "terms.html", "cookies.html", "scope.html", "accessibility.html"]) {
