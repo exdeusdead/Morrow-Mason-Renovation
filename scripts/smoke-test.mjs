@@ -9,6 +9,10 @@ const html = readFileSync(new URL("index.html", root), "utf8");
 const js = readFileSync(new URL("site.js", root), "utf8");
 const build = readFileSync(new URL("build.mjs", import.meta.url), "utf8");
 const css = readFileSync(new URL("styles.css", root), "utf8");
+for (const file of readdirSync(new URL(".", root)).filter((name) => name.endsWith(".html"))) {
+  const page = readFileSync(new URL(file, root), "utf8");
+  if (/aria-current="page"[^>]*aria-current="page"/.test(page)) throw new Error(`Duplicated aria-current in ${file}`);
+}
 const homeLegalFooter = html.match(/<nav aria-label="Legal links">([\s\S]*?)<\/nav>/)?.[1] || "";
 if ((homeLegalFooter.match(/<a /g) || []).length !== 6 || !homeLegalFooter.includes('href="accessibility.html?lang=en"')) {
   throw new Error("Home static fallback must expose the complete legal footer");
@@ -57,6 +61,7 @@ for (const phrase of ["scopeInvalidControls", "invalidateScopeSubmission", "aria
 }
 if (js.includes("s.reset")) throw new Error("Scope actions must not reuse a single reset label");
 if (!css.includes(".eyebrow, .card-kicker, .section-index, .micro-label { color: var(--coral); font-size: .875rem")) throw new Error("Operational eyebrow scale is below 14px");
+if (!css.includes(".package-facts dt { color: var(--coral); font-size: .875rem; line-height: 1.3")) throw new Error("Package fact scale is below 14px");
 if (!css.includes(".control-block legend, .field-label { display: block; margin-bottom: .65rem; font-size: .875rem")) throw new Error("Scope label scale is below 14px");
 if (css.includes("→") || css.includes("↗")) throw new Error("Decorative arrows are not allowed in styles");
 if (/href=["']\/(?!\/)/.test(html) || /src=["']\/(?!\/)/.test(html)) throw new Error("Root-relative asset/link escaped the portal prefix");

@@ -30,7 +30,8 @@ function shell(template, lang, activeView, main, metadata) {
       nav.replace(/aria-label="[^"]*"/, 'aria-label="' + esc(c.a11y.primary) + '"')
         .replace(/(<a\b[^>]*>)[^<]+/g, (_, open) => {
           const view = ["work", "materials", "scope"][navIndex++];
-          return open.replace(/>$/, activeView === view ? ' aria-current="page">' : '>') + esc(c.nav[view]);
+          const cleanOpen = open.replace(/\saria-current="page"/g, "");
+          return cleanOpen + (activeView === view ? ' aria-current="page">' : '>') + esc(c.nav[view]);
         }))
     .replace(/(<a class="brand"[^>]*href="[^"]*lang=)(?:en|es)/, (_, open) => open + lang)
     .replace(/(<nav id="primary-nav"[\s\S]*?<\/nav>)/, (nav) =>
