@@ -30,7 +30,7 @@ COPY.en.hero = {
   eyebrow: "WEBSITE PRODUCT PREVIEW FOR RENOVATION STUDIOS · QUOTE-FIRST",
   title: "A calmer website for planning a renovation.",
   lede: "Morrow & Mason is a bilingual website concept for independent renovation studios. It shows how a visitor can review work, compare materials and prepare a local project brief; it is not a renovation quote or construction service.",
-  primary: "Review website scope",
+  primary: "Open the local project brief",
   secondary: "Review selected work",
   note: "Website product preview · No renovation booking, quote or payment"
 };
@@ -38,30 +38,32 @@ COPY.en.home = {
   ...COPY.en.home,
   introTitle: "The website should make the next renovation decision easier.",
   introBody: "This concept gives an independent renovation studio a clearer public story: show the work, explain material choices and prepare a better conversation before any site visit.",
-  packagesTitle: "Choose the website scope to review.",
-  packagesBody: "Each path is a website implementation route. Pricing remains quote-only until the owner approves a public offer; construction, materials, permits and field work stay outside this product preview.",
-  materialPackage: "WEBSITE PACKAGE · MATERIAL DIRECTION",
-  workPackage: "WEBSITE PACKAGE · ROOM DIRECTION",
-  scopePackage: "WEBSITE PACKAGE · SCOPE BRIEF"
+  packagesTitle: "Explore the website samples.",
+  packagesBody: "These local samples show parts of a renovation website journey. CGC website and app development packages, with planning prices, are listed below; they are not renovation prices or a quote for Morrow.",
+  packagePrice: "LOCAL DEMO",
+  materialPackage: "SAMPLE · MATERIAL DIRECTION",
+  workPackage: "SAMPLE · ROOM DIRECTION",
+  scopePackage: "SAMPLE · SCOPE BRIEF"
 };
-COPY.es.title = "Morrow & Mason | Vista previa de website de renovación";
+COPY.es.title = "Morrow & Mason | Vista previa del sitio web de renovación";
 COPY.es.hero = {
-  eyebrow: "VISTA PREVIA DE WEBSITE PARA ESTUDIOS DE RENOVACIÓN · PRIMERO COTIZAR",
-  title: "Un website más sereno para planear una renovación.",
-  lede: "Morrow & Mason es un concepto web bilingüe para estudios independientes de renovación. Muestra cómo un visitante puede revisar proyectos, comparar materiales y preparar un resumen local; no es una cotización de obra ni un servicio de construcción.",
-  primary: "Revisar alcance web",
+  eyebrow: "MUESTRA DE SITIO WEB PARA ESTUDIOS DE RENOVACIÓN",
+  title: "Un sitio web más sereno para planear una renovación.",
+  lede: "Morrow & Mason es un concepto bilingüe de sitio web para estudios independientes de renovación. Muestra cómo un visitante puede revisar proyectos, comparar materiales y preparar un resumen local; no es una cotización de obra ni un servicio de construcción.",
+  primary: "Abrir el resumen local del proyecto",
   secondary: "Revisar proyectos seleccionados",
   note: "Vista previa de producto web · Sin reserva, cotización ni pago de renovación"
 };
 COPY.es.home = {
   ...COPY.es.home,
-  introTitle: "El website debe hacer más fácil la siguiente decisión de renovación.",
+  introTitle: "El sitio web debe hacer más fácil la siguiente decisión de renovación.",
   introBody: "Este concepto da a un estudio independiente una historia pública más clara: mostrar el trabajo, explicar los materiales y preparar una mejor conversación antes de cualquier visita.",
-  packagesTitle: "Elige el alcance web que quieres revisar.",
-  packagesBody: "Cada ruta es una implementación web. El precio queda sujeto a cotización hasta que el propietario apruebe una oferta pública; obra, materiales, permisos y trabajo de campo quedan fuera de esta vista previa.",
-  materialPackage: "PAQUETE WEB · DIRECCIÓN DE MATERIALES",
-  workPackage: "PAQUETE WEB · DIRECCIÓN DE HABITACIÓN",
-  scopePackage: "PAQUETE WEB · RESUMEN DE ALCANCE"
+  packagesTitle: "Explora las muestras del sitio web.",
+  packagesBody: "Estas muestras locales enseñan partes del recorrido de un sitio de renovación. Abajo aparecen los paquetes de desarrollo web y app de CGC con precios orientativos; no son precios de renovación ni una cotización para Morrow.",
+  packagePrice: "MUESTRA LOCAL",
+  materialPackage: "MUESTRA · DIRECCIÓN DE MATERIALES",
+  workPackage: "MUESTRA · DIRECCIÓN DE HABITACIÓN",
+  scopePackage: "MUESTRA · RESUMEN DE ALCANCE"
 };
 
 const WORK = [
@@ -78,24 +80,104 @@ const MATERIALS = {
 
 const PRODUCT_PRICE_LABELS = { en: "Request a quote", es: "Precio por cotizar" };
 const PACKAGE_COPY = {
-  en: {
-    heading: "Three comparable ways to start",
-    intro: "Each path starts with a scoped website that helps a renovation studio explain decisions and prepare better conversations. A connected app or operational workflow is separate scope; if it is needed, we define its users, main task, requirements and integrations during discovery. These are not construction prices and exclude materials, permits, labor, purchasing and delivery.",
-    price: "Quote after review · no public price",
-    cards: [
-      ["Material direction", "Decision board + sample questions", "Local board with a short design rationale", "Owner / design review", "Warm oak, ivory limestone and quiet sage tile", "Compare material direction", "?view=materials&lang=en"],
-      ["Room direction", "Filtered room study", "Room decisions and their trade-offs", "Owner / architect conversation", "Juniper kitchen — storage, light and a generous morning path", "Open room direction", "?view=work&filter=kitchen&lang=en"],
-      ["Scope brief", "Local brief + TXT export", "Room, scale, timing and priorities", "Owner review before any real quote", "A renovation shaped around light, storage or accessibility", "Build a local brief", "?view=scope&lang=en"]
+  "en": {
+    "heading": "CGC website + app packages",
+    "intro": "These are CGC development packages, not renovation prices or a Morrow construction quote. Every package includes a bilingual, responsive website. Foundation is website only. Studio includes one app type you choose for a defined core task; Signature includes one app type you choose for a broader workflow. Prices are planning anchors; discovery confirms users, tasks, data, security, platform, integrations and acceptance before the final scope and quote. The samples below are local and do not connect to contractors, suppliers or operational systems. Remodeling work, materials, permits, labor, purchasing and delivery are outside these packages.",
+    "prices": [
+      "US$4,800",
+      "US$10,800",
+      "US$18,500"
+    ],
+    "cards": [
+      [
+        "Foundation",
+        "Bilingual, responsive website; no app included",
+        "Website + portfolio and service pages",
+        "Clear offer, selected work and direct contact path",
+        "Review a project example, then find the contact path",
+        "Juniper kitchen project story",
+        "Browse selected project examples",
+        "Visitors can find relevant work and a clear next step",
+        "No app, remodeling work, permits, materials, purchases or field work",
+        "Review portfolio sample",
+        "?view=work&lang=en"
+      ],
+      [
+        "Studio",
+        "Website + one app type you choose for a defined core task",
+        "Website + focused task app",
+        "Users, task, data, security, integrations and acceptance agreed in discovery",
+        "Try one decision-support task",
+        "Local material board; no live catalog, price or availability",
+        "Choose finishes and compare the local board",
+        "Selection updates the board only; no purchase or vendor request is sent",
+        "Remodeling work, supplier purchases, permits or systems outside the agreed app scope",
+        "Review material app sample",
+        "?view=materials&lang=en"
+      ],
+      [
+        "Signature",
+        "Website + one app type you choose for a broader workflow",
+        "Website + broader workflow app",
+        "Roles, workflow, data, security, integrations and acceptance defined in discovery",
+        "Prepare context for a real renovation quote",
+        "Local scope brief; entries stay in this browser and are not sent",
+        "Create and revise a local scope summary",
+        "Validates required fields and downloads TXT; sends no request",
+        "Remodeling estimate, schedule, payment or live operation unless agreed in the app scope",
+        "Review scope app sample",
+        "?view=scope&lang=en"
+      ]
     ]
   },
-  es: {
-    heading: "Tres rutas comparables para empezar",
-    intro: "Cada ruta empieza con un website acotado que ayuda al estudio de renovación a explicar decisiones y preparar mejores conversaciones. Una app conectada o un flujo operativo es un alcance separado; si se necesita, definimos sus usuarios, tarea principal, requisitos e integraciones durante el descubrimiento. No son precios de obra ni incluyen materiales, permisos, mano de obra, compras o entrega.",
-    price: "Cotización después de revisar · sin precio público",
-    cards: [
-      ["Dirección de materiales", "Tablero de decisiones + preguntas para muestras", "Tablero local con una breve razón de diseño", "Revisión del propietario / diseño", "Roble cálido, caliza marfil y azulejo verde salvia", "Comparar dirección de materiales", "?view=materials&lang=es"],
-      ["Dirección de habitación", "Estudio de habitación filtrable", "Decisiones de espacio y sus compromisos", "Conversación con propietario / arquitecto", "Cocina Juniper — almacenamiento, luz y circulación matinal", "Abrir dirección de habitación", "?view=work&filter=kitchen&lang=es"],
-      ["Resumen de alcance", "Resumen local + descarga TXT", "Habitación, escala, tiempo y prioridades", "Revisión del propietario antes de una cotización real", "Renovación centrada en luz, almacenamiento o accesibilidad", "Crear resumen local", "?view=scope&lang=es"]
+  "es": {
+    "heading": "Paquetes CGC de sitio web + app",
+    "intro": "Estos son paquetes de desarrollo de CGC; no son precios de renovación ni una cotización de obra de Morrow. Todos incluyen un sitio web bilingüe y adaptable. Foundation es la opción solo web. Studio incluye un tipo de app que eliges para una tarea principal definida; Signature incluye un tipo de app que eliges para un flujo más amplio. Los precios son referencias para planificar; en una reunión de definición se precisan usuarios, tareas, datos, seguridad, plataforma, integraciones y aceptación antes de cerrar el alcance y la cotización. Las muestras son locales y no se conectan con contratistas, proveedores ni sistemas operativos. No incluyen obra, materiales, permisos, mano de obra, compras ni entrega.",
+    "prices": [
+      "US$4,800",
+      "US$10,800",
+      "US$18,500"
+    ],
+    "cards": [
+      [
+        "Foundation",
+        "Sitio web bilingüe y adaptable; no incluye app",
+        "Sitio web + portafolio y páginas de servicios",
+        "Oferta clara, proyectos seleccionados y ruta directa de contacto",
+        "Revisar un proyecto y ubicar cómo contactar",
+        "Proyecto de cocina Juniper",
+        "Explorar proyectos seleccionados",
+        "La persona encuentra trabajo pertinente y un siguiente paso claro",
+        "No incluye app, obra, permisos, materiales, compras ni trabajo en campo",
+        "Ver muestra de portafolio",
+        "?view=work&lang=es"
+      ],
+      [
+        "Studio",
+        "Sitio web + un tipo de app que eliges para una tarea principal definida",
+        "Sitio web + app para una tarea principal",
+        "Usuarios, tarea, datos, seguridad, integraciones y aceptación acordados en la reunión de definición",
+        "Probar una tarea de apoyo a decisiones",
+        "Tablero local; no consulta catálogo, precio ni disponibilidad",
+        "Elegir acabados y comparar el tablero local",
+        "La selección actualiza solo el tablero; no envía compras ni solicitudes a proveedores",
+        "Obra, compras a proveedores, permisos o sistemas fuera del alcance acordado de la app",
+        "Ver muestra de app de materiales",
+        "?view=materials&lang=es"
+      ],
+      [
+        "Signature",
+        "Sitio web + un tipo de app que eliges para un flujo más amplio",
+        "Sitio web + app para un flujo más amplio",
+        "Roles, flujo, datos, seguridad, integraciones y aceptación definidos en la reunión de definición",
+        "Preparar contexto para una cotización de renovación",
+        "Resumen de alcance local; los datos permanecen en este navegador y no se envían",
+        "Crear y editar un resumen de alcance local",
+        "Valida los campos requeridos y descarga un TXT; no envía solicitudes",
+        "Cotización de obra, agenda, pago u operación en vivo salvo acuerdo expreso en el alcance de la app",
+        "Ver muestra de app de alcance",
+        "?view=scope&lang=es"
+      ]
     ]
   }
 };
@@ -133,10 +215,10 @@ function optionList(options, selected) { return Object.keys(options).map((key) =
 function link(view, label) { return '<a href="?view=' + view + '&lang=' + state.language + '" data-view-link="' + view + '">' + label + '</a>'; }
 function renderPackageSection() {
   const data = PACKAGE_COPY[state.language];
-  const labels = state.language === "es" ? { format: "Formato", deliverable: "Entrega", destination: "Destino", example: "Ejemplo:" } : { format: "Format", deliverable: "Deliverable", destination: "Destination", example: "Example:" };
-  return '<section class="detail-packages section-shell" aria-labelledby="detail-packages-title"><div class="package-intro"><div><span class="section-index">03</span><h2 id="detail-packages-title">' + data.heading + '</h2></div><p>' + data.intro + '</p></div><div class="detail-package-grid">' + data.cards.map((card, index) => '<article class="detail-package-card" data-package="' + (index + 1) + '"><p class="card-kicker">' + card[0] + '</p><p class="offer-price" data-package-price="quote">' + data.price + '</p><dl class="package-facts"><div><dt>' + labels.format + '</dt><dd class="package-format">' + card[1] + '</dd></div><div><dt>' + labels.deliverable + '</dt><dd class="package-deliverable">' + card[2] + '</dd></div><div><dt>' + labels.destination + '</dt><dd class="package-destination">' + card[3] + '</dd></div></dl><p class="feature-detail"><strong>' + labels.example + '</strong> ' + card[4] + '</p><a class="button button-quiet package-cta" data-package-cta="' + (index + 1) + '" href="' + card[6] + '">' + card[5] + '</a></article>').join("") + '</div></section>';
+  const labels = state.language === "es" ? { scope: "Alcance", format: "Formato", deliverable: "Entrega", destination: "Siguiente paso", visitor: "Acción del visitante", exclusions: "Fuera de alcance", acceptance: "Resultado de la muestra", example: "Muestra:" } : { scope: "Scope", format: "Format", deliverable: "Deliverable", destination: "Next step", visitor: "Visitor action", exclusions: "Outside scope", acceptance: "Sample outcome", example: "Sample:" };
+  return '<section class="detail-packages section-shell" aria-labelledby="detail-packages-title"><div class="package-intro"><div><span class="section-index">03</span><h2 id="detail-packages-title">' + data.heading + '</h2></div><p>' + data.intro + '</p></div><div class="detail-package-grid">' + data.cards.map((card, index) => '<article class="detail-package-card" data-package="' + (index + 1) + '"><p class="card-kicker">' + card[0] + '</p><p class="offer-price" data-package-price="planning-anchor">' + data.prices[index] + '</p><dl class="package-facts"><div><dt>' + labels.scope + '</dt><dd class="package-scope">' + card[1] + '</dd></div><div><dt>' + labels.format + '</dt><dd class="package-format">' + card[2] + '</dd></div><div><dt>' + labels.deliverable + '</dt><dd class="package-deliverable">' + card[3] + '</dd></div><div><dt>' + labels.destination + '</dt><dd class="package-destination">' + card[4] + '</dd></div><div><dt>' + labels.visitor + '</dt><dd class="package-tools">' + card[6] + '</dd></div><div><dt>' + labels.exclusions + '</dt><dd class="package-exclusions">' + card[8] + '</dd></div><div><dt>' + labels.acceptance + '</dt><dd class="package-acceptance">' + card[7] + '</dd></div></dl><p class="feature-detail"><strong>' + labels.example + '</strong> ' + card[5] + '</p><a class="button button-quiet package-cta" data-package-cta="' + (index + 1) + '" href="' + card[10] + '">' + card[9] + '</a></article>').join("") + '</div></section>';
 }
-function renderHome() { const c = COPY[state.language]; return '<section class="hero section-shell"><div class="hero-copy"><p class="eyebrow">' + c.hero.eyebrow + '</p><h1>' + c.hero.title + '</h1><p class="hero-lede">' + c.hero.lede + '</p><div class="hero-actions"><a class="button button-primary" href="?view=scope&lang=' + state.language + '" data-view-link="scope">' + c.hero.primary + '</a><a class="text-link" href="?view=work&lang=' + state.language + '" data-view-link="work">' + c.hero.secondary + '</a></div><p class="demo-note">' + c.hero.note + '</p></div><div class="hero-art"><img src="assets/courtyard.svg" alt="' + (state.language === "es" ? "Estudio de renovación de patio" : "Courtyard renovation study") + '"><div class="hero-stamp"><span>MM</span><small>' + (state.language === "es" ? "Espacio / luz y material" : "Space / light & material") + '</small></div></div></section><section class="intro-strip section-shell"><div><span class="section-index">01</span><h2>' + c.home.introTitle + '</h2></div><p>' + c.home.introBody + '</p></section><section class="package-intro section-shell" aria-labelledby="package-title"><div><span class="section-index">02</span><h2 id="package-title">' + c.home.packagesTitle + '</h2></div><p>' + c.home.packagesBody + '</p></section><section class="home-grid section-shell" aria-label="' + (state.language === "es" ? "Rutas para cotizar" : "Quote-first paths") + '"><a class="feature-card feature-card-dark" href="?view=materials&lang=' + state.language + '" data-view-link="materials"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.materialPackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.materialTitle + '</h2><p class="feature-detail">' + c.home.materialExample + '</p><span class="card-action">' + c.home.materialAction + '</span></div></a><a class="feature-card" href="?view=work&filter=kitchen&lang=' + state.language + '" data-view-link="work"><img src="assets/kitchen.svg" alt="' + (state.language === "es" ? "Estudio de cocina en roble" : "Oak kitchen study") + '"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.workPackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.workTitle + '</h2><p class="feature-detail">' + c.home.workExample + '</p><span class="card-action">' + c.home.workAction + '</span></div></a><a class="feature-card feature-card-split" href="?view=scope&lang=' + state.language + '" data-view-link="scope"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.scopePackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.scopeTitle + '</h2><p class="feature-detail">' + c.home.scopeExample + '</p><span class="card-action">' + c.home.scopeAction + '</span></div><img src="assets/limestone.svg" alt="' + (state.language === "es" ? "Muestra de caliza marfil" : "Ivory limestone sample") + '"></a></section>'; }
+function renderHome() { const c = COPY[state.language]; return '<section class="hero section-shell"><div class="hero-copy"><p class="eyebrow">' + c.hero.eyebrow + '</p><h1>' + c.hero.title + '</h1><p class="hero-lede">' + c.hero.lede + '</p><div class="hero-actions"><a class="button button-primary" href="?view=scope&lang=' + state.language + '" data-view-link="scope">' + c.hero.primary + '</a><a class="text-link" href="?view=work&lang=' + state.language + '" data-view-link="work">' + c.hero.secondary + '</a></div><p class="demo-note">' + c.hero.note + '</p></div><div class="hero-art"><img src="assets/courtyard.svg" alt="' + (state.language === "es" ? "Estudio de renovación de patio" : "Courtyard renovation study") + '"><div class="hero-stamp"><span>MM</span><small>' + (state.language === "es" ? "Espacio / luz y material" : "Space / light & material") + '</small></div></div></section><section class="intro-strip section-shell"><div><span class="section-index">01</span><h2>' + c.home.introTitle + '</h2></div><p>' + c.home.introBody + '</p></section><section class="package-intro section-shell" aria-labelledby="package-title"><div><span class="section-index">02</span><h2 id="package-title">' + c.home.packagesTitle + '</h2></div><p>' + c.home.packagesBody + '</p></section><section class="home-grid section-shell" aria-label="' + (state.language === "es" ? "Muestras del recorrido de renovación" : "Renovation journey samples") + '"><a class="feature-card feature-card-dark" href="?view=materials&lang=' + state.language + '" data-view-link="materials"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.materialPackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.materialTitle + '</h2><p class="feature-detail">' + c.home.materialExample + '</p><span class="card-action">' + c.home.materialAction + '</span></div></a><a class="feature-card" href="?view=work&filter=kitchen&lang=' + state.language + '" data-view-link="work"><img src="assets/kitchen.svg" alt="' + (state.language === "es" ? "Estudio de cocina en roble" : "Oak kitchen study") + '"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.workPackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.workTitle + '</h2><p class="feature-detail">' + c.home.workExample + '</p><span class="card-action">' + c.home.workAction + '</span></div></a><a class="feature-card feature-card-split" href="?view=scope&lang=' + state.language + '" data-view-link="scope"><div><div class="feature-card-head"><span class="card-kicker">' + c.home.scopePackage + '</span><span class="offer-price">' + c.home.packagePrice + '</span></div><h2>' + c.home.scopeTitle + '</h2><p class="feature-detail">' + c.home.scopeExample + '</p><span class="card-action">' + c.home.scopeAction + '</span></div><img src="assets/limestone.svg" alt="' + (state.language === "es" ? "Muestra de caliza marfil" : "Ivory limestone sample") + '"></a></section>'; }
 function renderWork(interactive = true) { const c = COPY[state.language]; const filters = Object.keys(c.work.filters).map((key) => '<button class="filter-button" type="button" data-filter="' + key + '" aria-pressed="' + (state.currentFilter === key) + '">' + c.work.filters[key] + '</button>').join(""); const visible = state.currentFilter === "all" ? WORK : WORK.filter((item) => item.type === state.currentFilter); const cards = visible.map((item) => '<article class="project-card"><img src="' + item.image + '" alt="' + esc(item.title[state.language]) + '"><div class="project-body"><h3>' + item.title[state.language] + '</h3><p>' + item.body[state.language] + '</p><div class="tag-row">' + item.tags[state.language].map((tag) => '<span class="tag">' + tag + '</span>').join("") + '</div></div></article>').join(""); return '<section class="view-hero section-shell"><div><p class="eyebrow">' + c.work.eyebrow + '</p><h1>' + c.work.title + '</h1></div><div><p>' + c.work.lede + '</p><p class="view-note">' + c.work.note + '</p></div></section><section class="view-content section-shell">' + (interactive ? '<div class="filter-bar" role="group" aria-label="' + (state.language === "es" ? "Filtrar proyectos" : "Filter work") + '">' + filters + '</div>' : '') + (cards ? '<div class="project-grid">' + cards + '</div>' : '<div class="empty-state" role="status" aria-live="polite">' + c.work.empty + '</div>') + '</section>'; }
 function materialButton(group, key) { const item = MATERIALS[group][key]; return '<button class="swatch-button" type="button" data-material-group="' + group + '" data-material="' + key + '" aria-pressed="' + (state.materials[group] === key) + '"><span style="background-image:url(\'' + item.image + '\');background-size:cover" aria-hidden="true"></span>' + item.label[state.language] + '</button>'; }
 const MATERIAL_GROUPS = ["cabinet", "counter", "tile"];

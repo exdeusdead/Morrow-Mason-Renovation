@@ -51,8 +51,11 @@ if (html.includes("See the work")) throw new Error("Static fallback uses an outd
 for (const phrase of ['courtyard.svg" alt="Courtyard renovation study" width="900" height="620"', 'kitchen.svg" alt="Oak kitchen study" width="720" height="520"', 'limestone.svg" alt="Ivory limestone sample" width="360" height="240"', 'aspect-ratio: 900 / 620']) {
   if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error(`Missing image geometry guard: ${phrase}`);
 }
-for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "app conectada", "connected app", "requisitos e integraciones", "requirements and integrations", "Not a quote", "No es una cotización"]) {
+for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "CGC development packages", "paquetes de desarrollo de CGC", "Not a quote", "No es una cotización", "US$4,800", "US$10,800", "US$18,500", "one app type you choose", "un tipo de app que eliges"]) {
   if (!html.includes(phrase) && !js.includes(phrase) && !build.includes(phrase)) throw new Error(`Missing comparable package signal: ${phrase}`);
+}
+if (js.includes("A connected app or operational workflow is separate scope") || js.includes("Una app conectada o un flujo operativo es un alcance separado")) {
+  throw new Error("Package copy contradicts the current client-selected app tiers");
 }
 for (const phrase of ["openMenu", "Escape", "localDateString", "updateUrl", "currentFilter", "data-lang"]) {
   if (!js.includes(phrase)) throw new Error(`Missing interaction guard: ${phrase}`);

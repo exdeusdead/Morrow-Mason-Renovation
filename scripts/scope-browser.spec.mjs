@@ -70,6 +70,29 @@ test("keeps review context in native view and legal links", async ({ page, conte
   }
 });
 
+test("keeps CGC package prices and sample boundaries through JavaScript navigation", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const lang of ["en", "es"]) {
+      await page.goto(`${indexUrl}?view=home&lang=${lang}`);
+      const prices = page.locator(".detail-packages .offer-price");
+      await expect(prices).toHaveCount(3);
+      await expect(prices).toHaveText(["US$4,800", "US$10,800", "US$18,500"]);
+      await expect(page.locator(".detail-package-card")).toHaveCount(3);
+      await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "no son precios de renovación" : "not renovation prices");
+      await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "no envía solicitudes" : "sends no request");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+      if (width < 760) await page.locator(".menu-toggle").click();
+      await page.locator('#primary-nav [data-view-link="work"]').click();
+      await expect(page.locator(".detail-packages")).toHaveCount(0);
+      await page.locator("header .brand").click();
+      await expect(prices).toHaveCount(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  }
+});
+
 test.describe("Morrow scope builder", () => {
   for (const width of [390, 1440]) {
   test(`keeps brief state, focus and URL coherent in EN/ES at ${width}px`, async ({ page }) => {

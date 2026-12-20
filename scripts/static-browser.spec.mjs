@@ -73,16 +73,26 @@ test("Spanish legal aliases remain a single-language no-JS document", async ({ p
   }
 });
 
-test("home explains quote-first paths and preserves distinct destinations", async ({ page }) => {
+test("home separates local renovation samples from CGC development packages", async ({ page }) => {
   for (const [lang, title, price, expectedPaths] of [
-    ["en", "Choose the website scope to review.", "Quote after review · no public price", ["materials", "work", "scope"]],
-    ["es", "Elige el alcance web que quieres revisar.", "Cotización después de revisar · sin precio público", ["materials", "work", "scope"]]
+    ["en", "Explore the website samples.", "LOCAL DEMO", ["materials", "work", "scope"]],
+    ["es", "Explora las muestras del sitio web.", "MUESTRA LOCAL", ["materials", "work", "scope"]]
   ]) {
     await page.goto(base + "index.html?lang=" + lang + "&qa=packages&cache=test");
+    if (lang === "es") {
+      await expect(page.locator("h1")).toHaveText("Un sitio web más sereno para planear una renovación.");
+      await expect(page.locator("body")).not.toHaveText(/\bwebsite\b|\bresponsive\b|\bdiscovery\b/i);
+    }
     await expect(page.locator("#package-title")).toHaveText(title);
     await expect(page.locator(".home-grid .offer-price")).toHaveCount(3);
     await expect(page.locator(".home-grid .offer-price").first()).toHaveText(price);
+    await expect(page.locator(".home-grid")).toHaveAttribute("aria-label", lang === "es" ? "Muestras del recorrido de renovación" : "Renovation journey samples");
+    await expect(page.getByRole("link", { name: lang === "es" ? "Abrir el resumen local del proyecto" : "Open the local project brief" })).toBeVisible();
     await expect(page.locator("[data-package]")).toHaveCount(3);
+    expect(await page.locator(".detail-packages .offer-price").allTextContents()).toEqual(["US$4,800", "US$10,800", "US$18,500"]);
+    await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "no son precios de renovación" : "not renovation prices");
+    await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "opción solo web" : "website only");
+    await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "un tipo de app que eliges" : "one app type you choose");
     await expect(page.locator(".package-scope")).toHaveCount(3);
     await expect(page.locator(".package-format")).toHaveCount(3);
     await expect(page.locator(".package-deliverable")).toHaveCount(3);

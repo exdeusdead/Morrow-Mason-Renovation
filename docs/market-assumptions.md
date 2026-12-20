@@ -9,10 +9,10 @@ designer, estimator, payment processor, permit reviewer, or scheduling system is
 
 ## Recommended CGC product price
 
-Internal implementation recommendation: **US$12,900** for the product website scope represented by
-this preview. This is a price for a website product, not an investment, ROI promise, family price, or
-the price of a remodeling job. It must remain in this internal memo and not appear in the Morrow & Mason
-funnel until separately approved as a product price.
+Internal implementation estimate for this particular preview: **US$12,900**. It is not the price of
+a Morrow remodeling job, a standalone public quote, or one of the CGC development package anchors
+shown in the concept. Keep this estimate internal; the public Foundation, Studio and Signature
+anchors describe distinct CGC website/app scopes and remain subject to final discovery and agreement.
 
 The planning assumption is approximately 104 hours at about US$124/hour. It covers the multi-view
 experience, bilingual content system, local visual assets, interactive material explorer, scope builder,
