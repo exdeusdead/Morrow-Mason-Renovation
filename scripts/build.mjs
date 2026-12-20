@@ -1,4 +1,5 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { runInNewContext } from "node:vm";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -128,13 +129,18 @@ for (const [lang, localized] of Object.entries(documents)) {
   }
 }
 
+const makeAsset = (type, body) => ({
+  type,
+  body,
+  etag: 'W/"' + createHash("sha256").update(body).digest("hex") + '"'
+});
 const assets = {
-  "/site.js": { type: "application/javascript; charset=utf-8", body: app },
-  "/styles.css": { type: "text/css; charset=utf-8", body: await read("styles.css") }
+  "/site.js": makeAsset("application/javascript; charset=utf-8", app),
+  "/styles.css": makeAsset("text/css; charset=utf-8", await read("styles.css"))
 };
 for (const name of (await readdir(new URL("assets/", dist))).sort()) {
   if (!name.endsWith(".svg")) throw new Error("Configure a content type for " + name);
-  assets["/assets/" + name] = { type: "image/svg+xml", body: await read("assets/" + name) };
+  assets["/assets/" + name] = makeAsset("image/svg+xml", await read("assets/" + name));
 }
 
 const config = { groups: MATERIAL_GROUPS, defaults: DEFAULT_MATERIALS, options: Object.fromEntries(

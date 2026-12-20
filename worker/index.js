@@ -1,5 +1,27 @@
 const portalPrefix = "/r/morrow-mason-renovation";
 const views = ["home", "work", "materials", "scope"];
+const securityHeaders = {
+  "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'",
+  "Cross-Origin-Resource-Policy": "same-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "X-Robots-Tag": "noindex, nofollow"
+};
+
+function secureResponse(body, status = 200, headers = {}) {
+  return new Response(body, { status, headers: { ...securityHeaders, ...headers } });
+}
+
+function matchesEntityTag(header, etag) {
+  if (!header) return false;
+  const expected = etag.replace(/^W\//, "");
+  return header.split(",").some((candidate) => {
+    const value = candidate.trim();
+    return value === "*" || value.replace(/^W\//, "") === expected;
+  });
+}
 
 function pageFor(path, url, lang) {
   const pages = documents[lang];
@@ -45,23 +67,32 @@ function withNavigationContext(html, url, lang) {
 export default {
   fetch(request) {
     if (request.method !== "GET" && request.method !== "HEAD") {
-      return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+      return secureResponse(null, 405, { Allow: "GET, HEAD" });
     }
     const url = new URL(request.url);
     if (url.pathname === portalPrefix) {
       url.pathname += "/";
-      return Response.redirect(url, 308);
+      return secureResponse(null, 308, { Location: url.toString() });
     }
     const path = url.pathname.startsWith(portalPrefix + "/") ? url.pathname.slice(portalPrefix.length) : url.pathname;
     const head = request.method === "HEAD";
     if (Object.hasOwn(assets, path)) {
-      return new Response(head ? null : assets[path].body, { headers: { "Content-Type": assets[path].type } });
+      const asset = assets[path];
+      const headers = {
+        "Cache-Control": "private, max-age=0, must-revalidate",
+        "Content-Type": asset.type,
+        ETag: asset.etag
+      };
+      if (matchesEntityTag(request.headers.get("If-None-Match"), asset.etag)) {
+        return secureResponse(null, 304, headers);
+      }
+      return secureResponse(head ? null : asset.body, 200, headers);
     }
     const language = url.searchParams.get("lang") === "es" || /-(?:es)\.html$/i.test(url.pathname) ? "es" : "en";
     const page = pageFor(path, url, language);
-    if (!page) return new Response(null, { status: 404 });
-    return new Response(head ? null : withNavigationContext(page, url, language), { headers: {
+    if (!page) return secureResponse(null, 404);
+    return secureResponse(head ? null : withNavigationContext(page, url, language), 200, {
       "Content-Type": "text/html; charset=utf-8", "Content-Language": language, "Cache-Control": "private, no-store"
-    } });
+    });
   }
 };
