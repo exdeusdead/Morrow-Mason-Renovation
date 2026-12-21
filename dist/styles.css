@@ -115,6 +115,8 @@ h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
 .view-hero .eyebrow { margin-bottom: .7rem; }
 .view-hero .view-note { padding: 1rem; border-left: 3px solid var(--gold); background: rgba(217,164,94,.11); color: var(--ink); font-size: 1rem; }
 .view-hero .quote-format { margin-top: .9rem; color: var(--ink) !important; font-size: .875rem; font-weight: 800; letter-spacing: .03em; }
+.scope-hero { padding: clamp(2.5rem, 4vw, 3.5rem) 0 1.8rem; }
+.scope-hero h1 { max-width: 16ch; font-size: clamp(2.6rem, 4.5vw, 4.25rem); line-height: 1.02; }
 .view-content { padding: 3rem 0 7rem; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.4rem; }
 .filter-button { min-height: 44px; border: 1px solid var(--line); border-radius: 999px; padding: .55rem .8rem; background: transparent; color: var(--ink-soft); font-size: .875rem; font-weight: 800; cursor: pointer; }
@@ -218,6 +220,8 @@ h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
 
   .language-control select { min-height: 44px; padding: .25rem 1.5rem .25rem .45rem; font-size: .875rem; }
   .hero { padding-top: 3.3rem; }
+  .scope-hero { padding: 2.5rem 0 1.5rem; }
+  .scope-hero h1 { font-size: clamp(2.5rem, 10.5vw, 3.35rem); }
   h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
   .hero-art img { min-height: 350px; border-radius: 110px 110px 18px 18px; }
   .hero-stamp { right: 8px; bottom: 14px; width: 88px; height: 88px; padding: .75rem; }

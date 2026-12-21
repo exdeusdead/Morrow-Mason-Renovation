@@ -125,7 +125,7 @@ test.describe("Morrow scope builder", () => {
     await page.locator('[name="timeline"]').selectOption("season");
     await page.locator('[name="details"]').fill("More light and calm storage");
     await submit.click();
-    await expect(status).toContainText("Demo brief prepared locally");
+    await expect(status).toContainText("Demo brief ready in this browser");
     await expect(status).toBeFocused();
     await expect(submit).toHaveText("Update this brief");
     await expect(clear).toHaveText("Clear brief");
@@ -154,7 +154,7 @@ test.describe("Morrow scope builder", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     await submit.click();
-    await expect(status).toContainText("Resumen de demo preparado localmente");
+    await expect(status).toContainText("Resumen local listo");
     await expect(status).toBeFocused();
     await expect(submit).toHaveText("Actualizar este resumen");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);

@@ -56,7 +56,7 @@ function shell(template, lang, activeView, main, metadata) {
 
 function scopePreview(lang) {
   const copy = COPY[lang].scope;
-  return '<section class="view-hero section-shell"><div><p class="eyebrow">' + esc(copy.eyebrow) +
+  return '<section class="view-hero scope-hero section-shell"><div><p class="eyebrow">' + esc(copy.eyebrow) +
     '</p><h1>' + esc(copy.title) + '</h1></div><div><p>' + esc(copy.lede) +
     '</p><p class="view-note">' + esc(copy.note) + '</p><p class="quote-format">' + esc(copy.priceNote) + '</p></div></section>' +
     '<section class="view-content section-shell"><div class="static-brief-grid"><article class="static-brief-card"><p class="card-kicker">' +

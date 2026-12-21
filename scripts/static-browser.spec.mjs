@@ -4,8 +4,8 @@ import worker from "../dist/server/index.js";
 const base = "https://morrow.example/r/morrow-mason-renovation/";
 const paths = [
   ["?view=work", "Rooms with a point of view.", "Habitaciones con criterio.", ".project-card"],
-  ["?view=materials", "Build the mood before the invoice.", "Crea el ambiente antes de la factura.", ".board-material"],
-  ["?view=scope", "Start with the room, not the package.", "Empieza por la habitación, no por el paquete.", ".view-note"],
+  ["?view=materials", "Compare finishes for a sample kitchen.", "Compara acabados para una cocina de muestra.", ".board-material"],
+  ["?view=scope", "Start with the room.", "Empieza por la habitación.", ".view-note"],
   ["policies.html?", "Policy readiness", "Preparación de políticas", ".policy-page article"],
   ["privacy.html?", "Privacy", "Privacidad", ".policy-page article"],
   ["terms.html?", "Terms of use", "Términos de uso", ".policy-page article"],
