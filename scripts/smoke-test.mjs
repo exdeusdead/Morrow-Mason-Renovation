@@ -34,8 +34,9 @@ function contrast(first, second) {
 }
 const line = css.match(/--line:\s*#([0-9a-f]{6})/i)?.[1];
 if (!line) throw new Error("The border token must remain an explicit color");
-for (const surface of ["f5efe7", "fffaf4", "e9ddd0"]) {
-  if (contrast(line, surface) < 3) throw new Error(`Border contrast is below 3:1 on ${surface}`);
+const tokens = Object.fromEntries(["paper", "cream", "paper-deep"].map((name) => [name, [...css.matchAll(new RegExp("--" + name + ":\\s*#([0-9a-f]{6})", "gi"))].at(-1)?.[1]]));
+for (const surface of Object.values(tokens)) {
+  if (!surface || contrast(line, surface) < 3) throw new Error("Border contrast is below 3:1 on " + surface);
 }
 if (/\bun entrega\b|este vista previa|product vista previa|this vista previa/i.test(js)) {
   throw new Error("Mixed-language phrase or incorrect Spanish agreement");
@@ -44,12 +45,12 @@ if (/\bun entrega\b|este vista previa|product vista previa|this vista previa/i.t
 for (const phrase of ["Morrow &amp; Mason", "Material Lab", "Scope Builder", "Request a quote", "Precio por cotizar", "aria-pressed", "aria-live"]) {
   if (!html.includes(phrase) && !js.includes(phrase)) throw new Error(`Missing required product signal: ${phrase}`);
 }
-for (const phrase of ["Review selected work", "Revisar proyectos seleccionados"]) {
-  if (!js.includes(phrase)) throw new Error(`Missing bilingual work destination label: ${phrase}`);
+for (const phrase of ["Explore the material study", "Explorar el estudio de materiales", "Prepare a project brief", "Preparar un resumen de proyecto"]) {
+  if (!js.includes(phrase)) throw new Error("Missing bilingual decision route label: " + phrase);
 }
 if (html.includes("See the work")) throw new Error("Static fallback uses an outdated work destination label");
-for (const phrase of ['courtyard.svg" alt="Courtyard renovation study" width="900" height="620"', 'kitchen.svg" alt="Oak kitchen study" width="720" height="520"', 'limestone.svg" alt="Ivory limestone sample" width="360" height="240"', 'aspect-ratio: 900 / 620']) {
-  if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error(`Missing image geometry guard: ${phrase}`);
+for (const phrase of ['morrow-kitchen-reference.webp" alt="Sample kitchen with oak cabinetry, pale stone and natural daylight." width="1800" height="1440"', 'kitchen.svg"', 'limestone.svg"', 'aspect-ratio: 1.02']) {
+  if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error("Missing image geometry guard: " + phrase);
 }
 for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "CGC development packages", "paquetes de desarrollo de CGC", "Not a quote", "No es una cotización", "US$4,800", "US$10,800", "US$18,500", "one app type you choose", "un tipo de app que eliges"]) {
   if (!html.includes(phrase) && !js.includes(phrase) && !build.includes(phrase)) throw new Error(`Missing comparable package signal: ${phrase}`);
@@ -70,11 +71,11 @@ if (js.includes("s.reset")) throw new Error("Scope actions must not reuse a sing
 if (!css.includes(".eyebrow, .card-kicker, .section-index, .micro-label { color: var(--coral); font-size: .875rem")) throw new Error("Operational eyebrow scale is below 14px");
 if (!css.includes(".package-facts dt { color: var(--coral); font-size: .875rem; line-height: 1.3")) throw new Error("Package fact scale is below 14px");
 if (!css.includes(".control-block legend, .field-label { display: block; margin-bottom: .65rem; font-size: .875rem")) throw new Error("Scope label scale is below 14px");
-if (!css.includes(".hero-stamp { right: 8px; bottom: 14px; width: 88px; height: 88px; padding: .75rem; }") || !css.includes(".hero-stamp small { max-width: 68px; font-size: .58rem; line-height: 1.15; }")) {
-  throw new Error("Mobile hero stamp must keep its descriptor readable inside the circle");
+if (!js.includes('class="hero-art"') || !js.includes('class="hero-caption"') || !css.includes(".hero-caption {")) {
+  throw new Error("Hero reference needs a visible, responsive image caption");
 }
-for (const phrase of ["Space / light &amp; material", "Espacio / luz y material"]) {
-  if (!html.includes(phrase) && !js.includes(phrase.replace("&amp;", "&"))) throw new Error(`Hero stamp copy missing: ${phrase}`);
+for (const phrase of ["Reference image; not a Morrow & Mason project.", "Imagen de referencia; no es una obra de Morrow & Mason."]) {
+  if (!js.includes(phrase)) throw new Error("Illustrative image boundary missing: " + phrase);
 }
 if (css.includes("→") || css.includes("↗")) throw new Error("Decorative arrows are not allowed in styles");
 if (/href=["']\/(?!\/)/.test(html) || /src=["']\/(?!\/)/.test(html)) throw new Error("Root-relative asset/link escaped the portal prefix");

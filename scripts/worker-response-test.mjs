@@ -51,6 +51,15 @@ assert.equal(head.status, 200);
 checkSecurity(head);
 assert.equal(await head.text(), "");
 
+const photo = await worker.fetch(new Request(base + "/assets/morrow-kitchen-reference.webp"));
+assert.equal(photo.status, 200);
+checkSecurity(photo);
+assert.equal(photo.headers.get("content-type"), "image/webp");
+const photoBytes = new Uint8Array(await photo.arrayBuffer());
+assert.equal(String.fromCharCode(...photoBytes.slice(0, 4)), "RIFF");
+assert.equal(String.fromCharCode(...photoBytes.slice(8, 12)), "WEBP");
+
+
 const missing = await worker.fetch(new Request(base + "/missing.html"));
 assert.equal(missing.status, 404);
 checkSecurity(missing);

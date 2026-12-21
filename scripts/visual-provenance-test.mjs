@@ -28,3 +28,11 @@ for (const name of assetNames) {
   assert.match(svg, /<desc\b/);
   assert.doesNotMatch(svg, /(?:href|src)=['"][^'"]*https?:\/\//i);
 }
+
+const kitchen = await readFile(new URL("../dist/assets/morrow-kitchen-reference.webp", import.meta.url));
+assert.ok(kitchen.byteLength > 100_000, "The kitchen reference must be a real locally served image");
+assert.equal(kitchen.toString("ascii", 0, 4), "RIFF");
+assert.equal(kitchen.toString("ascii", 8, 12), "WEBP");
+assert.match(provenance, /GoodLifeConstruction/i);
+assert.match(provenance, /unsplash\.com\/license/i);
+assert.match(provenance, /not a completed Morrow & Mason project/i);

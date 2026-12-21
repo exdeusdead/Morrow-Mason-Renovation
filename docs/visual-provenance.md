@@ -11,3 +11,7 @@ The illustrations represent the product's actual conversation: a courtyard, room
 Morrow & Mason is an independent pre-launch product preview. The spaces, materials, mark and project names are fictional. The SVGs are original demonstration assets for this concept and are not copied from a designer, supplier, manufacturer, stock library or client project.
 
 Keep this visual contract when rebuilding the site: retain local SVG delivery, preserve the semantic descriptions, and require a new rights/provenance review before adding photographs, vendor samples, AI-generated imagery, branded materials or work claimed as a real project.
+
+## Editorial kitchen reference
+
+The home page uses one locally hosted WebP reference photo by GoodLifeConstruction, [“Modern kitchen with wood cabinets and large windows”](https://unsplash.com/photos/modern-kitchen-with-wood-cabinets-and-large-windows-7PTnAE1DK4k). The image is used under the [Unsplash License](https://unsplash.com/license), and the page credits the photographer. It is labeled as a reference, not a completed Morrow & Mason project. It illustrates the material discussion (oak, pale stone and daylight); it does not prove the studio has completed this work.

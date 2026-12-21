@@ -106,18 +106,26 @@ for (const [lang, localized] of Object.entries(documents)) {
   }
 }
 
-const makeAsset = (type, body) => ({
+const makeAsset = (type, body, hashBody = body, encoding) => ({
   type,
   body,
-  etag: 'W/"' + createHash("sha256").update(body).digest("hex") + '"'
+  ...(encoding ? { encoding } : {}),
+  etag: 'W/"' + createHash("sha256").update(hashBody).digest("hex") + '"'
 });
 const assets = {
   "/site.js": makeAsset("application/javascript; charset=utf-8", app),
   "/styles.css": makeAsset("text/css; charset=utf-8", await read("styles.css"))
 };
 for (const name of (await readdir(new URL("assets/", dist))).sort()) {
-  if (!name.endsWith(".svg")) throw new Error("Configure a content type for " + name);
-  assets["/assets/" + name] = makeAsset("image/svg+xml", await read("assets/" + name));
+  const assetPath = "/assets/" + name;
+  if (name.endsWith(".svg")) {
+    assets[assetPath] = makeAsset("image/svg+xml", await read("assets/" + name));
+  } else if (name.endsWith(".webp")) {
+    const bytes = await readFile(new URL("assets/" + name, dist));
+    assets[assetPath] = makeAsset("image/webp", bytes.toString("base64"), bytes, "base64");
+  } else {
+    throw new Error("Configure a content type for " + name);
+  }
 }
 
 const config = { groups: MATERIAL_GROUPS, defaults: DEFAULT_MATERIALS, options: Object.fromEntries(

@@ -86,7 +86,10 @@ export default {
       if (matchesEntityTag(request.headers.get("If-None-Match"), asset.etag)) {
         return secureResponse(null, 304, headers);
       }
-      return secureResponse(head ? null : asset.body, 200, headers);
+      const body = asset.encoding === "base64"
+        ? Uint8Array.from(atob(asset.body), (character) => character.charCodeAt(0))
+        : asset.body;
+      return secureResponse(head ? null : body, 200, headers);
     }
     const language = url.searchParams.get("lang") === "es" || /-(?:es)\.html$/i.test(url.pathname) ? "es" : "en";
     const page = pageFor(path, url, language);

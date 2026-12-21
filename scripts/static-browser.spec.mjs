@@ -74,20 +74,20 @@ test("Spanish legal aliases remain a single-language no-JS document", async ({ p
 });
 
 test("home separates local renovation samples from CGC development packages", async ({ page }) => {
-  for (const [lang, title, price, expectedPaths] of [
-    ["en", "Explore the website samples.", "LOCAL DEMO", ["materials", "work", "scope"]],
-    ["es", "Explora las muestras del sitio web.", "MUESTRA LOCAL", ["materials", "work", "scope"]]
+  for (const [lang, title, expectedPaths] of [
+    ["en", "Three useful parts of a renovation website.", ["materials", "work", "scope"]],
+    ["es", "Tres partes útiles de un sitio de renovación.", ["materials", "work", "scope"]]
   ]) {
     await page.goto(base + "index.html?lang=" + lang + "&qa=packages&cache=test");
     if (lang === "es") {
-      await expect(page.locator("h1")).toHaveText("Un sitio web más sereno para planear una renovación.");
-      await expect(page.locator("body")).not.toHaveText(/\bwebsite\b|\bresponsive\b|\bdiscovery\b/i);
+      await expect(page.locator("h1")).toHaveText("Mira qué cambia con cada acabado.");
+      await expect(page.locator("body")).toContainText("Demo de sitio web CGC");
     }
     await expect(page.locator("#package-title")).toHaveText(title);
-    await expect(page.locator(".home-grid .offer-price")).toHaveCount(3);
-    await expect(page.locator(".home-grid .offer-price").first()).toHaveText(price);
-    await expect(page.locator(".home-grid")).toHaveAttribute("aria-label", lang === "es" ? "Muestras del recorrido de renovación" : "Renovation journey samples");
-    await expect(page.getByRole("link", { name: lang === "es" ? "Abrir el resumen local del proyecto" : "Open the local project brief" })).toBeVisible();
+    await expect(page.locator(".home-grid .offer-price")).toHaveCount(0);
+    await expect(page.locator(".home-grid .feature-detail")).toHaveCount(3);
+    await expect(page.locator(".home-grid")).toHaveAttribute("aria-label", lang === "es" ? "Rutas de muestra para una renovación" : "Renovation planning samples");
+    await expect(page.getByRole("link", { name: lang === "es" ? "Explorar el estudio de materiales" : "Explore the material study" })).toBeVisible();
     await expect(page.locator("[data-package]")).toHaveCount(3);
     expect(await page.locator(".detail-packages .offer-price").allTextContents()).toEqual(["US$4,800", "US$10,800", "US$18,500"]);
     await expect(page.locator(".detail-packages")).toContainText(lang === "es" ? "no son precios de renovación" : "not renovation prices");
