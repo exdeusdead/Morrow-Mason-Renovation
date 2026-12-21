@@ -3,7 +3,7 @@ import worker from "../dist/server/index.js";
 
 const base = "https://morrow.example/r/morrow-mason-renovation";
 const security = {
-  "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'",
+  "content-security-policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'",
   "cross-origin-resource-policy": "same-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=()",
   "referrer-policy": "strict-origin-when-cross-origin",
@@ -22,6 +22,11 @@ const page = await worker.fetch(new Request(base + "/?view=home&lang=en"));
 assert.equal(page.status, 200);
 checkSecurity(page);
 assert.equal(page.headers.get("cache-control"), "private, no-store");
+
+const materials = await worker.fetch(new Request(base + "/?view=materials&lang=en"));
+assert.equal(materials.status, 200);
+checkSecurity(materials);
+assert.doesNotMatch(await materials.text(), /\sstyle\s*=/i);
 
 const assetUrl = base + "/styles.css";
 const firstAsset = await worker.fetch(new Request(assetUrl));

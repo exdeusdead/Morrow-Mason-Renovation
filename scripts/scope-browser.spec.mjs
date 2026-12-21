@@ -39,6 +39,7 @@ test("material notes follow the selected finish and preserve keyboard focus", as
     await expect(notes.locator("dd")).toHaveCount(3);
     await expect(notes).toContainText(lang === "es" ? "derrames" : "spills");
     const oak = page.locator('[data-material-group="counter"][data-material="oak"]');
+    await expect(oak.locator("span")).toHaveCSS("background-image", /assets\/oak\.svg/);
     await oak.focus();
     await page.keyboard.press("Enter");
     await expect(oak).toBeFocused();
