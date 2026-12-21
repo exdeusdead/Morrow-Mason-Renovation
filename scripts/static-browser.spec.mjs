@@ -19,7 +19,7 @@ test.beforeEach(async ({ context }) => {
   await context.route("**/*", async (route) => {
     if (!route.request().url().startsWith(base)) return route.abort();
     const response = await worker.fetch(new Request(route.request().url(), { method: route.request().method() }));
-    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
+    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
   });
 });
 
@@ -79,6 +79,7 @@ test("home separates local renovation samples from CGC development packages", as
     ["es", "Tres partes útiles de un sitio de renovación.", ["materials", "work", "scope"]]
   ]) {
     await page.goto(base + "index.html?lang=" + lang + "&qa=packages&cache=test");
+    await expect(page.locator(".hero-photo")).toHaveJSProperty("naturalWidth", 1800);
     if (lang === "es") {
       await expect(page.locator("h1")).toHaveText("Mira qué cambia con cada acabado.");
       await expect(page.locator("body")).toContainText("Demo de sitio web CGC");

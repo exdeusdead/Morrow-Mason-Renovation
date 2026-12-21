@@ -8,7 +8,7 @@ test.beforeEach(async ({ context }) => {
   await context.route("**/*", async (route) => {
     if (!route.request().url().startsWith(base)) return route.abort();
     const response = await worker.fetch(new Request(route.request().url(), { method: route.request().method() }));
-    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: await response.text() });
+    await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
   });
 });
 
@@ -32,7 +32,7 @@ test("selected material samples travel to the scope and clear with the brief", a
 });
 
 test("material notes follow the selected finish and preserve keyboard focus", async ({ page }) => {
-  for (const [lang, width] of [["es", 390], ["en", 1440]]) {
+  for (const [lang, width] of [["es", 320], ["es", 390], ["en", 1440]]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${indexUrl}?view=materials&lang=${lang}`);
     const notes = page.locator(".material-notes");
@@ -71,7 +71,7 @@ test("keeps review context in native view and legal links", async ({ page, conte
 });
 
 test("keeps CGC package prices and sample boundaries through JavaScript navigation", async ({ page }) => {
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     for (const lang of ["en", "es"]) {
       await page.goto(`${indexUrl}?view=home&lang=${lang}`);
@@ -94,7 +94,7 @@ test("keeps CGC package prices and sample boundaries through JavaScript navigati
 });
 
 test.describe("Morrow scope builder", () => {
-  for (const width of [390, 1440]) {
+  for (const width of [320, 390, 1440]) {
   test(`keeps brief state, focus and URL coherent in EN/ES at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`${indexUrl}?view=scope&lang=en&qa=browser&cache=fixture#main-content`);
