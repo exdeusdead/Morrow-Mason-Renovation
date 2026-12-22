@@ -49,7 +49,7 @@ for (const phrase of ["Explore the material study", "Explorar el estudio de mate
   if (!js.includes(phrase)) throw new Error("Missing bilingual decision route label: " + phrase);
 }
 if (html.includes("See the work")) throw new Error("Static fallback uses an outdated work destination label");
-for (const phrase of ['morrow-kitchen-reference.webp" alt="Sample kitchen with oak cabinetry, pale stone and natural daylight." width="1800" height="1440"', 'kitchen.svg"', 'limestone.svg"', 'aspect-ratio: 1.02']) {
+for (const phrase of ["morrow-kitchen-reference-720.webp 720w", "morrow-kitchen-reference-1280.webp 1280w", 'alt="Sample kitchen with oak cabinetry, pale stone and natural daylight." width="1800" height="1440"', 'kitchen.svg"', 'limestone.svg"', 'aspect-ratio: 1.02']) {
   if (!html.includes(phrase) && !js.includes(phrase) && !css.includes(phrase)) throw new Error("Missing image geometry guard: " + phrase);
 }
 for (const phrase of ["data-package", "package-scope", "package-format", "package-deliverable", "package-destination", "package-tools", "package-exclusions", "package-acceptance", "package-cta", "CGC development packages", "paquetes de desarrollo de CGC", "Not a quote", "No es una cotización", "US$4,800", "US$10,800", "US$18,500", "one app type you choose", "un tipo de app que eliges"]) {

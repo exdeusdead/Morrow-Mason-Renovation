@@ -79,7 +79,8 @@ test("home separates local renovation samples from CGC development packages", as
     ["es", "Tres partes útiles de un sitio de renovación.", ["materials", "work", "scope"]]
   ]) {
     await page.goto(base + "index.html?lang=" + lang + "&qa=packages&cache=test");
-    await expect(page.locator(".hero-photo")).toHaveJSProperty("naturalWidth", 1800);
+    const heroPath = await page.locator(".hero-photo").evaluate((image) => new URL(image.currentSrc).pathname);
+    expect(heroPath).toBe(new URL("assets/morrow-kitchen-reference-720.webp", base).pathname);
     if (lang === "es") {
       await expect(page.locator("h1")).toHaveText("Mira qué cambia con cada acabado.");
       await expect(page.locator("body")).toContainText("Demo de sitio web CGC");
@@ -121,6 +122,36 @@ test("home keeps the primary decision visible in a short desktop viewport", asyn
     const box = await actions.boundingBox();
     expect(box).not.toBeNull();
     expect(box.y + box.height).toBeLessThanOrEqual(674);
+  }
+});
+
+test("hero selects local WebP candidates for mobile and high-density desktop", async ({ browser }) => {
+  for (const [width, height, deviceScaleFactor, expectedWidth] of [
+    [390, 844, 1, 720],
+    [1440, 900, 2, 1280]
+  ]) {
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor, javaScriptEnabled: false });
+    try {
+      await context.route("**/*", async (route) => {
+        if (!route.request().url().startsWith(base)) return route.abort();
+        const response = await worker.fetch(new Request(route.request().url(), { method: route.request().method() }));
+        return route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
+      });
+      const page = await context.newPage();
+      const imageResponses = [];
+      page.on("response", (response) => {
+        if (response.url().includes("morrow-kitchen-reference")) imageResponses.push(response);
+      });
+      await page.goto(base + "index.html?lang=en&qa=responsive-image");
+      const image = page.locator(".hero-photo");
+      const currentPath = await image.evaluate((element) => new URL(element.currentSrc).pathname);
+      expect(currentPath).toBe(new URL("assets/morrow-kitchen-reference-" + expectedWidth + ".webp", base).pathname);
+      const response = imageResponses.find((candidate) => candidate.url().endsWith("morrow-kitchen-reference-" + expectedWidth + ".webp"));
+      expect(response).toBeDefined();
+      expect((await response.body()).byteLength).toBeLessThan(expectedWidth === 720 ? 70_000 : 180_000);
+    } finally {
+      await context.close();
+    }
   }
 });
 

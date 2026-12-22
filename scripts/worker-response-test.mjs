@@ -64,6 +64,15 @@ const photoBytes = new Uint8Array(await photo.arrayBuffer());
 assert.equal(String.fromCharCode(...photoBytes.slice(0, 4)), "RIFF");
 assert.equal(String.fromCharCode(...photoBytes.slice(8, 12)), "WEBP");
 
+for (const [name, maxBytes] of [["morrow-kitchen-reference-720.webp", 70_000], ["morrow-kitchen-reference-1280.webp", 180_000]]) {
+  const response = await worker.fetch(new Request(base + "/assets/" + name));
+  assert.equal(response.status, 200, name);
+  checkSecurity(response);
+  assert.equal(response.headers.get("content-type"), "image/webp", name);
+  assert.match(response.headers.get("etag") || "", /^W\/"[a-f0-9]{64}"$/, name);
+  assert.ok((await response.arrayBuffer()).byteLength < maxBytes, name + " must stay within its response budget");
+}
+
 
 const missing = await worker.fetch(new Request(base + "/missing.html"));
 assert.equal(missing.status, 404);

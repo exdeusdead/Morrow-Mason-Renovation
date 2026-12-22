@@ -33,6 +33,14 @@ const kitchen = await readFile(new URL("../dist/assets/morrow-kitchen-reference.
 assert.ok(kitchen.byteLength > 100_000, "The kitchen reference must be a real locally served image");
 assert.equal(kitchen.toString("ascii", 0, 4), "RIFF");
 assert.equal(kitchen.toString("ascii", 8, 12), "WEBP");
+for (const [name, maxBytes] of [["morrow-kitchen-reference-720.webp", 70_000], ["morrow-kitchen-reference-1280.webp", 180_000]]) {
+  const variant = await readFile(new URL("../dist/assets/" + name, import.meta.url));
+  assert.ok(variant.byteLength > 10_000 && variant.byteLength < maxBytes, name + " must stay within its responsive transfer budget");
+  assert.equal(variant.toString("ascii", 0, 4), "RIFF");
+  assert.equal(variant.toString("ascii", 8, 12), "WEBP");
+}
+const siteSource = await readFile(new URL("../dist/site.js", import.meta.url), "utf8");
+assert.match(siteSource, /morrow-kitchen-reference-720\.webp 720w[\s\S]*morrow-kitchen-reference-1280\.webp 1280w[\s\S]*morrow-kitchen-reference\.webp 1800w/);
 assert.match(provenance, /GoodLifeConstruction/i);
 assert.match(provenance, /unsplash\.com\/license/i);
 assert.match(provenance, /not a completed Morrow & Mason project/i);
