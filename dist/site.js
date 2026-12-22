@@ -206,7 +206,7 @@ function safeStorage(method, key, value) { try { if (method === "get") return lo
 function text(path) { return path.split(".").reduce((value, part) => value && value[part], COPY[state.language]) || path; }
 function esc(value) { return String(value || "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]); }
 function localDateString(date) { const current = date || new Date(); return current.getFullYear() + "-" + String(current.getMonth() + 1).padStart(2, "0") + "-" + String(current.getDate()).padStart(2, "0"); }
-function queryState() { const params = new URLSearchParams(location.search); const lang = params.get("lang"); state.language = lang === "es" || lang === "en" ? lang : (safeStorage("get", "morrow-language") || "en"); state.view = ["home", "work", "materials", "scope"].includes(params.get("view")) ? params.get("view") : "home"; state.currentFilter = ["all", "kitchen", "bath", "living"].includes(params.get("filter")) ? params.get("filter") : "all";
+function queryState() { const params = new URLSearchParams(location.search); const lang = params.get("lang"); const storedLanguage = safeStorage("get", "morrow-language"); const shellLanguage = document.documentElement.lang === "es" ? "es" : "en"; state.language = lang === "es" || lang === "en" ? lang : storedLanguage === "es" || storedLanguage === "en" ? storedLanguage : shellLanguage; state.view = ["home", "work", "materials", "scope"].includes(params.get("view")) ? params.get("view") : "home"; state.currentFilter = ["all", "kitchen", "bath", "living"].includes(params.get("filter")) ? params.get("filter") : "all";
   if (state.view === "materials") {
     for (const group of MATERIAL_GROUPS) {
       const key = params.get(group);
