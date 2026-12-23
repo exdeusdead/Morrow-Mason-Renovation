@@ -7,48 +7,47 @@ surface is quote-first and pre-launch: it demonstrates how a homeowner can revie
 materials, shape a project scope, and prepare a handoff. It does not claim that a contractor,
 designer, estimator, payment processor, permit reviewer, or scheduling system is connected.
 
-## Recommended CGC product price
+## Internal CGC product-price recommendation
 
-Internal implementation recommendation: **US$12,900** for the product website scope represented by
-this preview. This is a price for a website product, not an investment, ROI promise, family price, or
-the price of a remodeling job. It must remain in this internal memo and not appear in the Morrow & Mason
-funnel until separately approved as a product price.
+Proposed internal price: **US$12,900** for the website scope represented by this preview. This is not a remodeling price, public offer, signed quote, investment, ROI promise, or approved client price. It must remain outside the Morrow & Mason visitor funnel unless the owner separately approves a public CGC package.
 
-The planning assumption is approximately 104 hours at about US$124/hour. It covers the multi-view
-experience, bilingual content system, local visual assets, interactive material explorer, scope builder,
-stateful validation, responsive/accessibility work, policy gates, and official QA handoff. It excludes
-real scheduling, payments, permit verification, CRM/estimating integrations, photography production,
-domain, hosting fees, ongoing content operations, and legal review.
+### What the estimate covers
 
-## Why this is deeper than a landing page
+| Deliverable | Evidence in the current preview | Internal allocation |
+| --- | --- | ---: |
+| Brand and visual system | Distinct renovation identity, local SVG study set, type/color direction, responsive components and brand mark | US$2,100 |
+| Connected website surfaces | Home, work, Material Lab, Scope Builder and pre-launch policy views with shared navigation and direct-entry routes | US$2,300 |
+| Material decision lab | Three selectable finish groups, shareable URL state, updated visual board, material guidance, keyboard focus and carry-forward into scope | US$2,600 |
+| Local scope builder | Room/scale/timing inputs, validation, editable summary, clear/recovery states and local text export without transmitting the brief | US$2,700 |
+| Bilingual quality and handoff | English/Spanish copy and metadata, mobile/desktop layout, accessibility review, asset provenance, policy gates and Review handoff | US$3,200 |
+| **Total proposed allocation** | **Website and local demo only; no construction service integrations** | **US$12,900** |
 
-- Home explains the studio promise and makes the quote-first boundary clear.
-- Work provides navigable case studies and a visual filter.
-- Material Lab lets a visitor compare finish families and see the board update.
-- Scope Builder records a local project brief, exposes validation and an editable summary, and ends in
-  a clearly marked no-send handoff.
-- Policies, privacy, terms, cookies, and scope pages expose the pre-launch/legal gate instead of
-  presenting placeholder language as an active policy.
+The allocation is an internal way to explain which deliverables and interaction states support the proposal. It is not a set of market rates or a promise that each line can be purchased separately. Removing a surface, language, interaction or handoff requirement should reduce the corresponding scope before a client quote is prepared.
 
-## Market references
+A separate **104-hour capacity plan** may be retained for scheduling and staffing. It does not determine the price and must not be converted into a public hourly rate. The proposed amount has not been validated through customer interviews, paid pilots or signed work; treat it as a recommendation for owner review.
 
-Current vendor references show that remodeling/design workflows commonly include selections, moodboards,
-3D or visual planning, estimates/proposals, schedules, budgets, change orders, online payments, and
-client dashboards. Houzz Pro's current published plans describe Design at $99/month, Pro at $199/month,
-and Teams from $399/month, with features such as selections, estimates, proposals, schedules, budgets,
-and client dashboards; the exact plan/pricing can change and is not a quote for this website.
+### Why this is deeper than a landing page
 
-Squarespace's current pricing page positions Core as a service-business plan and lists forms, SEO/mobile
-optimization, customer accounts, automated taxes/shipping, and other commerce/lead tools. Those platform
-features support the decision to model a real conversion journey, but they do not replace the product
-specific discovery and visual selection work in this preview.
+- Home explains the studio's promise and keeps the quote-first boundary visible.
+- Work provides navigable project studies and a visual filter.
+- Material Lab compares finish families, updates the board and carries selections into a brief.
+- Scope Builder validates project context, supports edits and produces a local downloadable summary.
+- Policy, privacy, terms, cookies, scope and accessibility pages expose readiness requirements instead of claiming that placeholder operations are active.
 
-Sources reviewed 2026-11-24:
+The material and scope tools are local demonstrations. They do not price construction, check stock or supplier lead times, verify permits, book a contractor, create a quote, send a brief or accept payment.
 
-- https://pro.houzz.com/pro-learn/blog/houzz-pro-pricing
-- https://www.houzz.com/houzz-pro/pricing
-- https://pro.houzz.com/for-pros/houzz-pro-features
-- https://www.squarespace.com/pricing
+### Market references and limits
+
+Houzz Pro's current pricing page lists Pro at US$199/month for one user and Teams at US$399/month or more for five users, with features including estimates, invoices, takeoffs, 3D floor plans, selections, bid management and budget management. This is a subscription software comparison that helps identify real remodeling workflows; it is **not** a comparable quote for a custom website. The earlier reference to a US$99/month Design plan is removed because the current page does not list that tier.
+
+Squarespace currently positions its Core plan for service businesses and describes platform features such as lead capture and commerce tools. That is a useful baseline for what a hosted platform provides, but it does not prove the value or customer willingness to pay for this custom interactive preview.
+
+Sources checked 2026-12-23:
+
+- [Houzz Pro pricing](https://www.houzz.com/houzz-pro/pricing)
+- [Squarespace pricing](https://www.squarespace.com/pricing)
+
+Neither source establishes that customers will pay US$12,900 for this product. Keep the price internal until CGC validates the scope with prospective clients and the owner approves the offer.
 
 ## Legal and operational gate
 
