@@ -99,7 +99,7 @@ const PRODUCT_PRICE_LABELS = { en: "Request a quote", es: "Precio por cotizar" }
 const PACKAGE_COPY = {
   "en": {
     "heading": "CGC website + app packages",
-    "intro": "These are CGC development packages, not renovation prices or a Morrow construction quote. Every package includes a bilingual, responsive website. Foundation is website only. Studio includes one app type you choose for a defined core task; Signature includes one app type you choose for a broader workflow. Prices are planning anchors; discovery confirms users, tasks, data, security, platform, integrations and acceptance before the final scope and quote. The samples below are local and do not connect to contractors, suppliers or operational systems. Remodeling work, materials, permits, labor, purchasing and delivery are outside these packages.",
+    "intro": "These are CGC development packages, not renovation prices or a Morrow construction quote. Every package includes a bilingual, responsive website. Foundation is website only. Studio includes one app type you choose for a defined core task; Signature includes one app type you choose for a broader workflow. Prices are planning anchors; discovery confirms users, tasks, data, security, platform, integrations and acceptance before the final scope and quote. The samples below are local and do not connect to contractors, suppliers or operational systems. This preview has no live contact route; the published channel is agreed with the client. Remodeling work, materials, permits, labor, purchasing and delivery are outside these packages.",
     "prices": [
       "US$4,800",
       "US$10,800",
@@ -110,11 +110,11 @@ const PACKAGE_COPY = {
         "Foundation",
         "Bilingual, responsive website; no app included",
         "Website + portfolio and service pages",
-        "Clear offer, selected work and direct contact path",
-        "Review a project example, then find the contact path",
+        "Clear offer, selected work and a direct contact route agreed with the client",
+        "Review a project example; the published site links to your chosen contact channel",
         "Juniper kitchen project story",
         "Browse selected project examples",
-        "Visitors can find relevant work and a clear next step",
+        "Visitors can review selected work and reach your agreed contact route",
         "No app, remodeling work, permits, materials, purchases or field work",
         "Review portfolio sample",
         "?view=work&lang=en"
@@ -149,7 +149,7 @@ const PACKAGE_COPY = {
   },
   "es": {
     "heading": "Paquetes CGC de sitio web + app",
-    "intro": "Estos son paquetes de desarrollo de CGC; no son precios de renovación ni una cotización de obra de Morrow. Todos incluyen un sitio web bilingüe y adaptable. Foundation es la opción solo web. Studio incluye un tipo de app que eliges para una tarea principal definida; Signature incluye un tipo de app que eliges para un flujo más amplio. Los precios son referencias para planificar; en una reunión de definición se precisan usuarios, tareas, datos, seguridad, plataforma, integraciones y aceptación antes de cerrar el alcance y la cotización. Las muestras son locales y no se conectan con contratistas, proveedores ni sistemas operativos. No incluyen obra, materiales, permisos, mano de obra, compras ni entrega.",
+    "intro": "Estos son paquetes de desarrollo de CGC; no son precios de renovación ni una cotización de obra de Morrow. Todos incluyen un sitio web bilingüe y adaptable. Foundation es la opción solo web. Studio incluye un tipo de app que eliges para una tarea principal definida; Signature incluye un tipo de app que eliges para un flujo más amplio. Los precios son referencias para planificar; en una reunión de definición se precisan usuarios, tareas, datos, seguridad, plataforma, integraciones y aceptación antes de cerrar el alcance y la cotización. Las muestras son locales y no se conectan con contratistas, proveedores ni sistemas operativos. Esta vista previa no tiene una vía real de contacto; el canal del sitio publicado se acuerda con el cliente. No incluyen obra, materiales, permisos, mano de obra, compras ni entrega.",
     "prices": [
       "US$4,800",
       "US$10,800",
@@ -160,11 +160,11 @@ const PACKAGE_COPY = {
         "Foundation",
         "Sitio web bilingüe y adaptable; no incluye app",
         "Sitio web + portafolio y páginas de servicios",
-        "Oferta clara, proyectos seleccionados y ruta directa de contacto",
-        "Revisar un proyecto y ubicar cómo contactar",
+        "Oferta clara, proyectos seleccionados y una vía directa de contacto acordada con el cliente",
+        "Revisar un proyecto de ejemplo; el sitio publicado enlaza con el canal que elijas",
         "Proyecto de cocina Juniper",
         "Explorar proyectos seleccionados",
-        "La persona encuentra trabajo pertinente y un siguiente paso claro",
+        "La persona puede revisar proyectos seleccionados y comunicarse por la vía acordada",
         "No incluye app, obra, permisos, materiales, compras ni trabajo en campo",
         "Ver muestra de portafolio",
         "?view=work&lang=es"

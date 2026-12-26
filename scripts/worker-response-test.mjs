@@ -22,6 +22,18 @@ const page = await worker.fetch(new Request(base + "/?view=home&lang=en"));
 assert.equal(page.status, 200);
 checkSecurity(page);
 assert.equal(page.headers.get("cache-control"), "private, no-store");
+const homeHtml = await page.text();
+assert.match(homeHtml, /direct contact route agreed with the client/);
+assert.match(homeHtml, /This preview has no live contact route/);
+assert.match(homeHtml, /the published site links to your chosen contact channel/);
+
+const spanishPage = await worker.fetch(new Request(base + "/?view=home&lang=es"));
+assert.equal(spanishPage.status, 200);
+checkSecurity(spanishPage);
+const spanishHomeHtml = await spanishPage.text();
+assert.match(spanishHomeHtml, /vía directa de contacto acordada con el cliente/);
+assert.match(spanishHomeHtml, /Esta vista previa no tiene una vía real de contacto/);
+assert.match(spanishHomeHtml, /el sitio publicado enlaza con el canal que elijas/);
 
 const materials = await worker.fetch(new Request(base + "/?view=materials&lang=en"));
 assert.equal(materials.status, 200);
